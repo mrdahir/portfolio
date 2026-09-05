@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bahdon Dahir — Software Engineer</title>
+<meta name="description" content="Portfolio of Bahdon Dahir — full-stack software engineer building healthcare systems, multi-tenant platforms, and autonomous agent tooling." />
+<meta name="color-scheme" content="dark light" />
+
+<!-- Open Graph -->
+<meta property="og:title" content="Bahdon Dahir — Software Engineer" />
+<meta property="og:description" content="Full-stack engineer. Healthcare systems, multi-tenant platforms, autonomous agent tooling." />
+<meta property="og:type" content="website" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0d10'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%23e8c07d' font-family='Georgia,serif'%3EBD%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="wordmark" href="#top">BD<span>.</span></a>
+  <nav class="nav">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle colour theme">
+      <span class="theme-toggle__dot"></span>
+    </button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ───────────────────────── HERO ───────────────────────── -->
+  <section class="hero">
+    <p class="hero__eyebrow reveal">Full-stack software engineer</p>
+    <h1 class="hero__title reveal">
+      I build <em>dependable</em> systems for
+      hospitals, retailers, and&nbsp;autonomous&nbsp;agents.
+    </h1>
+    <p class="hero__lede reveal">
+      Four years of shipping production software where correctness matters —
+      radiology workflows wired to a PACS, multi-tenant commerce and loyalty rails,
+      an offline-first emergency call network, and the reliability layer of an
+      autonomous coding platform.
+    </p>
+    <div class="hero__actions reveal">
+      <a class="btn btn--primary" href="#work">View selected work</a>
+      <a class="btn btn--ghost" href="#contact">Get in touch</a>
+    </div>
+
+    <dl class="stat-row reveal">
+      <div><dt>4</dt><dd>production projects</dd></div>
+      <div><dt>2</dt><dd>hospital systems shipped</dd></div>
+      <div><dt>1k+</dt><dd>automated tests kept green</dd></div>
+    </dl>
+  </section>
+
+  <!-- ───────────────────────── WORK ───────────────────────── -->
+  <section id="work" class="work">
+    <div class="section-head reveal">
+      <h2>Selected work</h2>
+      <p>Every project below is real software in daily use or active development.
+        Descriptions are deliberately high-level — internals stay with the client.</p>
+    </div>
+
+    <!-- RIS -->
+    <article class="project reveal">
+      <div class="project__index">01</div>
+      <div class="project__body">
+        <h3 class="project__name">RIS — Radiology Information System</h3>
+        <p class="project__role">Full-stack engineer · .NET&nbsp;8 / C# · PACS integration</p>
+        <p class="project__desc">
+          An end-to-end radiology platform linking front-desk ordering, modality
+          worklists, and a radiologist interpretation desktop. It talks directly to
+          an Orthanc <abbr title="Picture Archiving and Communication System">PACS</abbr>
+          for DICOM image retrieval, drafts report impressions and narratives with
+          AI vision assistance, prints film, and packages studies to CD — all behind a
+          locked exam lifecycle that OPD physicians can follow in real time.
+        </p>
+        <ul class="project__points">
+          <li>Built the radiologist Interpretation Desktop with AI-assisted report drafting from PACS chest imaging</li>
+          <li>Implemented PACS&nbsp;↔&nbsp;RIS study back-linking, film printing, and DICOM CD packaging</li>
+          <li>Authored a two-month implementation plan for the Inpatient Ward module</li>
+        </ul>
+        <ul class="tags">
+          <li>.NET 8</li><li>C#</li><li>ASP.NET Core</li><li>Orthanc / DICOM</li><li>SQL Server</li><li>OpenAI Vision</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- LoyalApp -->
+    <article class="project reveal">
+      <div class="project__index">02</div>
+      <div class="project__body">
+        <h3 class="project__name">LoyalApp — Multi-tenant Business &amp; Loyalty Platform</h3>
+        <p class="project__role">Full-stack engineer · Python / TypeScript · multi-tenant SaaS</p>
+        <p class="project__desc">
+          A multi-tenant platform powering retail, pharmacy, and hospital tenants on
+          shared commerce, loyalty, and mobile-money rails. It includes lot-tracked
+          pharmacy dispensing, branded receipts, a customer loyalty programme with QR
+          redemption, multi-currency commerce, and role-based staff permissions.
+        </p>
+        <ul class="project__points">
+          <li>Shipped lot-tracked pharmacy dispensing with inventory adjustment and cross-brand receipt parity</li>
+          <li>Integrated mobile-money (Zaad, E-Dahab) payments and loyalty-QR receipts</li>
+          <li>Built the hospital admin display and granular staff-permission controls</li>
+        </ul>
+        <ul class="tags">
+          <li>Python</li><li>TypeScript</li><li>React</li><li>PostgreSQL</li><li>Multi-tenant SaaS</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Emergency Call Safety Net -->
+    <article class="project reveal">
+      <div class="project__index">03</div>
+      <div class="project__body">
+        <h3 class="project__name">Emergency Call Safety Net — Hospital Call-Centre PWA</h3>
+        <p class="project__role">Solutions architect · Progressive Web App · offline-first</p>
+        <p class="project__desc">
+          A resilient emergency-call intake system for a hospital call centre,
+          designed around a single promise: a call can never be lost. Hospital
+          tablets and a remote PWA capture calls into an on-device outbox that syncs
+          when connectivity returns, with a USSD fallback for no-internet conditions
+          and a hardened gateway in front.
+        </p>
+        <ul class="project__points">
+          <li>Designed offline-first capture with an on-device outbox and guaranteed delivery / retry</li>
+          <li>Specified a compact USSD fallback path for zero-connectivity scenarios</li>
+          <li>Delivered management and day-by-day technical rollout plans for an 11-week build</li>
+        </ul>
+        <ul class="tags">
+          <li>.NET 8</li><li>PWA</li><li>Service Workers</li><li>USSD gateway</li><li>Offline-first</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- cmd0 -->
+    <article class="project reveal">
+      <div class="project__index">04</div>
+      <div class="project__body">
+        <h3 class="project__name">cmd0 — Autonomous Coding Agent Platform</h3>
+        <p class="project__role">Core contributor · Python · LLM orchestration &amp; reliability</p>
+        <p class="project__desc">
+          An autonomous software-building platform with a planner, execution runtime,
+          self-healing repair loop, delegation and roles system, and a policy /
+          sandbox gateway for high-risk missions. My work centred on reliability:
+          import-graph hygiene, test isolation, failure taxonomy, and the correctness
+          of safety enforcement.
+        </p>
+        <ul class="project__points">
+          <li>Fixed planner and healer bugs that let test suites pass without a real implementation</li>
+          <li>Hardened sandbox enforcement so high-risk missions cannot bypass human-in-the-loop review</li>
+          <li>Drove circular-import and test-isolation cleanups across a 550+ test suite</li>
+        </ul>
+        <ul class="tags">
+          <li>Python</li><li>LLM orchestration</li><li>pytest</li><li>Multi-provider (OpenAI · NVIDIA · OpenRouter)</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- ───────────────────────── ABOUT ───────────────────────── -->
+  <section id="about" class="about">
+    <div class="section-head reveal"><h2>About</h2></div>
+    <div class="about__grid">
+      <div class="about__prose reveal">
+        <p>
+          I&nbsp;work across the stack, with a bias toward the systems where a
+          mistake has a cost — clinical workflows, payments, and automation that
+          runs unattended. That means I&nbsp;care as much about the test suite,
+          the failure path, and the rollout plan as about the feature itself.
+        </p>
+        <p>
+          Recently that has looked like connecting a radiology department to its
+          image archive, giving a pharmacy accurate stock and receipts, making
+          sure an emergency call survives a dead network, and stopping an
+          autonomous agent from marking broken work as done.
+        </p>
+      </div>
+      <div class="about__side reveal">
+        <h3>Toolbox</h3>
+        <ul class="skills">
+          <li>C# · .NET 8 · ASP.NET Core</li>
+          <li>Python · pytest</li>
+          <li>TypeScript · React</li>
+          <li>PostgreSQL · SQL Server</li>
+          <li>PACS / DICOM / Orthanc</li>
+          <li>PWA · Service Workers · offline-first</li>
+          <li>LLM orchestration &amp; evaluation</li>
+          <li>Multi-tenant architecture</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── CONTACT ───────────────────────── -->
+  <section id="contact" class="contact">
+    <div class="reveal">
+      <h2>Let's talk</h2>
+      <p class="contact__lede">
+        Open to engineering roles and consulting on healthcare software,
+        platform work, and agent reliability.
+      </p>
+      <div class="contact__links">
+        <!-- EDIT THESE → your real links -->
+        <a class="btn btn--primary" href="mailto:dahirbahdon@gmail.com">dahirbahdon@gmail.com</a>
+        <a class="btn btn--ghost" href="https://github.com/mrdahir" rel="me noopener" target="_blank">GitHub</a>
+        <a class="btn btn--ghost" href="#" rel="me noopener" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>© <span id="year">2026</span> Bahdon Dahir. Built by hand · hosted on GitHub Pages.</p>
+</footer>
+
+<script src="assets/main.js" defer></script>
+</body>
+</html>
