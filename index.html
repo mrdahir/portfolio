@@ -57,7 +57,7 @@
 
     <dl class="stat-row reveal">
       <div><dt>4</dt><dd>production projects</dd></div>
-      <div><dt>2</dt><dd>hospital systems shipped</dd></div>
+      <div><dt>18</dt><dd>projects built</dd></div>
       <div><dt>1,300+</dt><dd>automated tests kept green</dd></div>
     </dl>
   </section>
@@ -95,26 +95,29 @@
       </div>
     </article>
 
-    <!-- LoyalApp -->
+    <!-- Macmiil App -->
     <article class="project reveal">
       <div class="project__index">02</div>
       <div class="project__body">
-        <h3 class="project__name">LoyalApp — Multi-tenant Business &amp; Loyalty Platform</h3>
+        <h3 class="project__name">Macmiil App — Retail, Supermarket &amp; Loyalty Platform</h3>
         <p class="project__role">Full-stack engineer · Python / TypeScript · multi-tenant SaaS</p>
         <p class="project__desc">
-          A multi-tenant platform powering retail, pharmacy, and hospital tenants on
-          shared commerce, loyalty, and mobile-money rails. It includes lot-tracked
-          pharmacy dispensing, branded receipts, a customer loyalty programme with QR
-          redemption, multi-currency commerce, and role-based staff permissions.
+          A multi-tenant commerce platform that runs shops end to end. It brings
+          together a supermarket point of sale and back office, a retail and wholesale
+          app, a stock-only inventory app for central stores and branches, and an owner
+          app that shows every branch's sales live. Each business switches on only the
+          modules it needs, and an optional loyalty wallet lets shoppers earn and
+          redeem points with a QR code at the till.
         </p>
         <ul class="project__points">
-          <li>Shipped lot-tracked pharmacy dispensing with inventory adjustment and cross-brand receipt parity</li>
-          <li>Integrated mobile-money (Zaad, E-Dahab) payments and loyalty-QR receipts</li>
-          <li>Built the hospital admin display and granular staff-permission controls</li>
-          <li>Built an offline Tauri desktop till that keeps selling without internet, syncs later, prints receipts, and runs stocktakes</li>
+          <li>Built the supermarket till: barcode scanning with several barcodes per item, items sold by weight, cashier discounts, customer credit, returns, and daily cash closing across cash and Zaad</li>
+          <li>Built an offline mode and a Tauri desktop till: sales rung up without internet wait on the computer and sync once the connection is back, each saved exactly once, and receipts print straight to the shop's receipt printer</li>
+          <li>Built purchasing and stock control: purchase orders, receiving from suppliers, supplier and customer returns, stock counts, batch and expiry tracking, and transfers between branches</li>
+          <li>Built double-entry accounting for supermarkets: chart of accounts, journals, cash and credit invoices, quotations, financial statements, and currency revaluation</li>
+          <li>Added owner reporting across branches, granular staff permissions, HR and payroll, and a super-admin console for plans and modules</li>
         </ul>
         <ul class="tags">
-          <li>Python</li><li>TypeScript</li><li>React</li><li>PostgreSQL</li><li>Tauri</li><li>Multi-tenant SaaS</li>
+          <li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Redis / Celery</li><li>React</li><li>TypeScript</li><li>Tauri</li><li>Multi-tenant SaaS</li>
         </ul>
       </div>
     </article>
@@ -161,16 +164,41 @@
           <li>Hardened sandbox enforcement so high-risk missions cannot bypass human-in-the-loop review</li>
           <li>Drove circular-import and test-isolation cleanups across a 750+ test suite</li>
           <li>Worked on plan-gated delegation between agent roles</li>
-          <li>Ran cmd0 as an agent organisation on top of the open-source Paperclip agent manager, adding ops scripts, an unattended mission driver, and hardened delegation and wake authorisation</li>
         </ul>
         <ul class="tags">
           <li>Python</li><li>LLM orchestration</li><li>pytest</li><li>Multi-provider (OpenAI · NVIDIA · OpenRouter)</li>
         </ul>
       </div>
     </article>
-    <!-- Badbaado -->
+    <!-- Cmd0clip -->
     <article class="project reveal">
       <div class="project__index">05</div>
+      <div class="project__body">
+        <h3 class="project__name">Cmd0clip — A Governed AI Agent Company on Paperclip</h3>
+        <p class="project__role">Contributor · TypeScript / Node.js · built on the open-source Paperclip agent manager</p>
+        <p class="project__desc">
+          cmd0 run as a company of AI agents — a CEO, specialist leads, engineers, and
+          verifiers — on top of Paperclip, the open-source app for managing AI agents at
+          work. My additions make the agents follow a plan: no agent can hand work to
+          another until the CEO or the human board has approved a plan, and every result
+          has to pass both requirements and technical verification before it counts.
+        </p>
+        <ul class="project__points">
+          <li>Added plan-gated delegation, with plan approval reserved for the CEO agent or the board and a guard against removing blockers to skip ahead</li>
+          <li>Closed loopholes where an agent could wake another agent through a comment, an @mention, or an addressed question without an accepted plan, and logged every refused wake</li>
+          <li>Fixed lost hand-offs between reviewers by retrying a wake while the previous AI process is still exiting</li>
+          <li>Wrote the seven agent role skills, an export and import of the whole agent company without secrets, an unattended mission driver, backup and restore scripts, and CI for the server test suite</li>
+          <li>Kept an honest mission log: after a deadlock fix, a forced-repair mission finished in 33 minutes with no human help</li>
+        </ul>
+        <ul class="tags">
+          <li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li><li>Multi-agent orchestration</li><li>Claude · Codex</li><li>GitHub Actions</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Badbaado -->
+    <article class="project reveal">
+      <div class="project__index">06</div>
       <div class="project__body">
         <h3 class="project__name">Badbaado — Emergency Alert Platform for Somaliland</h3>
         <p class="project__role">Full-stack engineer · Django / Next.js / React Native · geospatial alerts</p>
@@ -195,7 +223,7 @@
 
     <!-- SecureExam -->
     <article class="project reveal">
-      <div class="project__index">06</div>
+      <div class="project__index">07</div>
       <div class="project__body">
         <h3 class="project__name">SecureExam — Practical Coding Assessment Kiosk</h3>
         <p class="project__role">Full-stack engineer · C# / WPF · Docker · pilot</p>
@@ -218,7 +246,7 @@
 
     <!-- GabPay -->
     <article class="project reveal">
-      <div class="project__index">07</div>
+      <div class="project__index">08</div>
       <div class="project__body">
         <h3 class="project__name">GabPay — Wedding Gift Cards with Mobile-Money Name Check</h3>
         <p class="project__role">Prototype · Django / Next.js</p>
@@ -240,7 +268,7 @@
     </article>
     <!-- CareAI -->
     <article class="project reveal">
-      <div class="project__index">08</div>
+      <div class="project__index">09</div>
       <div class="project__body">
         <h3 class="project__name">CareAI — Reproductive Health Assistant for Sub-Saharan Africa</h3>
         <p class="project__role">Full-stack engineer · Python / TypeScript · AI assistant</p>
@@ -265,7 +293,7 @@
 
     <!-- RaadiHotels -->
     <article class="project reveal">
-      <div class="project__index">09</div>
+      <div class="project__index">10</div>
       <div class="project__body">
         <h3 class="project__name">RaadiHotels — Hotel &amp; Property Booking Marketplace</h3>
         <p class="project__role">Full-stack engineer · Django · bookings &amp; payments</p>
@@ -289,7 +317,7 @@
 
     <!-- Private Journal -->
     <article class="project reveal">
-      <div class="project__index">10</div>
+      <div class="project__index">11</div>
       <div class="project__body">
         <h3 class="project__name">Private Journal — Members-only Publishing Platform</h3>
         <p class="project__role">Full-stack engineer · Django · Tailwind</p>
@@ -313,7 +341,7 @@
 
     <!-- WhatsApp shopping demo -->
     <article class="project reveal">
-      <div class="project__index">11</div>
+      <div class="project__index">12</div>
       <div class="project__body">
         <h3 class="project__name">Hargeisa Mart — WhatsApp Shopping Demo</h3>
         <p class="project__role">Front-end developer · HTML / CSS / JavaScript</p>
@@ -337,7 +365,7 @@
 
     <!-- Retail shop management -->
     <article class="project reveal">
-      <div class="project__index">12</div>
+      <div class="project__index">13</div>
       <div class="project__body">
         <h3 class="project__name">Retail Shop Management System</h3>
         <p class="project__role">Full-stack engineer · Django · multi-currency retail</p>
@@ -361,7 +389,7 @@
 
     <!-- Grocery and supermarket -->
     <article class="project reveal">
-      <div class="project__index">13</div>
+      <div class="project__index">14</div>
       <div class="project__body">
         <h3 class="project__name">Grocery &amp; Supermarket Management System</h3>
         <p class="project__role">Full-stack engineer · Django · multi-branch retail</p>
@@ -384,7 +412,7 @@
 
     <!-- Gym membership -->
     <article class="project reveal">
-      <div class="project__index">14</div>
+      <div class="project__index">15</div>
       <div class="project__body">
         <h3 class="project__name">Gym Membership Manager</h3>
         <p class="project__role">Full-stack engineer · Django</p>
@@ -407,7 +435,7 @@
 
     <!-- Physiotherapy clinic -->
     <article class="project reveal">
-      <div class="project__index">15</div>
+      <div class="project__index">16</div>
       <div class="project__body">
         <h3 class="project__name">Physiotherapy Clinic Website &amp; Patient Lessons</h3>
         <p class="project__role">Full-stack engineer · Django</p>
@@ -430,7 +458,7 @@
 
     <!-- Daily statistics reporter -->
     <article class="project reveal">
-      <div class="project__index">16</div>
+      <div class="project__index">17</div>
       <div class="project__body">
         <h3 class="project__name">Daily Statistics Reporter</h3>
         <p class="project__role">Software developer · C# / Python · reporting automation</p>
@@ -453,7 +481,7 @@
 
     <!-- Shire Dental -->
     <article class="project reveal">
-      <div class="project__index">17</div>
+      <div class="project__index">18</div>
       <div class="project__body">
         <h3 class="project__name">Shire Dental — Dental Clinic Management Website</h3>
         <p class="project__role">Full-stack developer · Django</p>
@@ -488,7 +516,7 @@
         </p>
         <p>
           Recently that has looked like connecting a radiology department to its
-          image archive, giving a pharmacy accurate stock and receipts, making
+          image archive, giving a supermarket accurate stock, receipts, and books, making
           sure an emergency call survives a dead network, and stopping an
           autonomous agent from marking broken work as done.
         </p>
