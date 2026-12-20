@@ -58,7 +58,7 @@
     <dl class="stat-row reveal">
       <div><dt>4</dt><dd>production projects</dd></div>
       <div><dt>2</dt><dd>hospital systems shipped</dd></div>
-      <div><dt>1k+</dt><dd>automated tests kept green</dd></div>
+      <div><dt>1,300+</dt><dd>automated tests kept green</dd></div>
     </dl>
   </section>
 
@@ -66,8 +66,9 @@
   <section id="work" class="work">
     <div class="section-head reveal">
       <h2>Selected work</h2>
-      <p>Every project below is real software in daily use or active development.
-        Descriptions are deliberately high-level — internals stay with the client.</p>
+      <p>Every project below is real software in daily use, active development, or pilot.
+        Descriptions are deliberately high-level — internals stay with the client.
+        Most of the code lives in private repositories; I'm happy to walk through it on request.</p>
     </div>
 
     <!-- RIS -->
@@ -111,9 +112,10 @@
           <li>Shipped lot-tracked pharmacy dispensing with inventory adjustment and cross-brand receipt parity</li>
           <li>Integrated mobile-money (Zaad, E-Dahab) payments and loyalty-QR receipts</li>
           <li>Built the hospital admin display and granular staff-permission controls</li>
+          <li>Built an offline Tauri desktop till that keeps selling without internet, syncs later, prints receipts, and runs stocktakes</li>
         </ul>
         <ul class="tags">
-          <li>Python</li><li>TypeScript</li><li>React</li><li>PostgreSQL</li><li>Multi-tenant SaaS</li>
+          <li>Python</li><li>TypeScript</li><li>React</li><li>PostgreSQL</li><li>Tauri</li><li>Multi-tenant SaaS</li>
         </ul>
       </div>
     </article>
@@ -158,10 +160,81 @@
         <ul class="project__points">
           <li>Fixed planner and healer bugs that let test suites pass without a real implementation</li>
           <li>Hardened sandbox enforcement so high-risk missions cannot bypass human-in-the-loop review</li>
-          <li>Drove circular-import and test-isolation cleanups across a 550+ test suite</li>
+          <li>Drove circular-import and test-isolation cleanups across a 750+ test suite</li>
+          <li>Worked on plan-gated delegation between agent roles</li>
         </ul>
         <ul class="tags">
           <li>Python</li><li>LLM orchestration</li><li>pytest</li><li>Multi-provider (OpenAI · NVIDIA · OpenRouter)</li>
+        </ul>
+      </div>
+    </article>
+    <!-- Badbaado -->
+    <article class="project reveal">
+      <div class="project__index">05</div>
+      <div class="project__body">
+        <h3 class="project__name">Badbaado — Emergency Alert Platform for Somaliland</h3>
+        <p class="project__role">Full-stack engineer · Django / Next.js / React Native · geospatial alerts</p>
+        <p class="project__desc">
+          A civic public-safety platform (<em>badbaado</em> is Somali for “rescue”).
+          Citizens report hazards with a photo and GPS location from a mobile app,
+          even when offline; the platform alerts everyone nearby by push notification
+          and SMS, and authorities triage incidents on a live map dashboard.
+          Government notices can be broadcast to the public, and every action is kept
+          in an audit trail.
+        </p>
+        <ul class="project__points">
+          <li>Built a proximity alert pipeline that finds citizens within a radius (PostGIS) and sends push and SMS alerts in parallel</li>
+          <li>Shipped a React Native citizen app with ID-based onboarding, SMS one-time codes, and an offline report queue</li>
+          <li>Built the Next.js authority dashboard with a live incident map, KPI charts, and responder assignment over WebSockets</li>
+        </ul>
+        <ul class="tags">
+          <li>Django</li><li>DRF</li><li>PostGIS</li><li>Celery</li><li>Channels</li><li>Next.js</li><li>React Native</li><li>Docker</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- SecureExam -->
+    <article class="project reveal">
+      <div class="project__index">06</div>
+      <div class="project__body">
+        <h3 class="project__name">SecureExam — Practical Coding Assessment Kiosk</h3>
+        <p class="project__role">Full-stack engineer · C# / WPF · Docker · pilot</p>
+        <p class="project__desc">
+          A locked-down exam environment for hands-on technical assessments.
+          Candidates work in a fullscreen desktop shell with a code editor, their
+          answers are graded automatically against hidden tests, and an examiner
+          follows every candidate from one monitor on the local network.
+        </p>
+        <ul class="project__points">
+          <li>Built the fullscreen WPF candidate shell with an embedded Monaco editor and visible practice tests</li>
+          <li>Graded submissions against hidden tests in isolated Docker containers, with weighted provisional marks</li>
+          <li>Added a LAN examiner monitor with PIN enrollment and interviewer review for multi-PC sessions</li>
+        </ul>
+        <ul class="tags">
+          <li>C#</li><li>.NET</li><li>WPF</li><li>Monaco</li><li>Docker</li><li>PostgreSQL</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- GabPay -->
+    <article class="project reveal">
+      <div class="project__index">07</div>
+      <div class="project__body">
+        <h3 class="project__name">GabPay — Wedding Gift Cards with Mobile-Money Name Check</h3>
+        <p class="project__role">Prototype · Django / Next.js</p>
+        <p class="project__desc">
+          A prototype that helps a wedding organizer hand out gift cards as one-use
+          QR codes. The organizer sets gift categories and budgets per currency and
+          prints the cards as a PDF; a guest scans one and confirms the ZAAD
+          receiver's name before sending a gift. It never moves money itself.
+        </p>
+        <ul class="project__points">
+          <li>Built print-ready A4 QR card batches with per-currency budget reservation and batch release</li>
+          <li>Kept one-use tokens out of server logs and stored only their hashes</li>
+          <li>Tested the name-check step against a mocked provider so no live financial action runs in tests</li>
+        </ul>
+        <ul class="tags">
+          <li>Django</li><li>Next.js</li><li>TypeScript</li><li>QR codes</li><li>Mobile money</li>
         </ul>
       </div>
     </article>
@@ -188,10 +261,12 @@
       <div class="about__side reveal">
         <h3>Toolbox</h3>
         <ul class="skills">
-          <li>C# · .NET 8 · ASP.NET Core</li>
-          <li>Python · pytest</li>
-          <li>TypeScript · React</li>
-          <li>PostgreSQL · SQL Server</li>
+          <li>C# · .NET 8 · ASP.NET Core · WPF</li>
+          <li>Python · Django · pytest</li>
+          <li>TypeScript · React · Next.js</li>
+          <li>Tauri desktop apps</li>
+          <li>PostgreSQL · PostGIS · SQL Server</li>
+          <li>Docker</li>
           <li>PACS / DICOM / Orthanc</li>
           <li>PWA · Service Workers · offline-first</li>
           <li>LLM orchestration &amp; evaluation</li>
