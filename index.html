@@ -1,531 +1,437 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Bahdon Dahir — Software Engineer</title>
 <meta name="description" content="Portfolio of Bahdon Dahir — full-stack software engineer building healthcare systems, multi-tenant platforms, and autonomous agent tooling." />
-<meta name="color-scheme" content="dark light" />
+<meta name="theme-color" content="#07080c" />
+<meta name="color-scheme" content="dark" />
+<link rel="canonical" href="https://mrdahir.github.io/portfolio/" />
 
 <!-- Open Graph -->
 <meta property="og:title" content="Bahdon Dahir — Software Engineer" />
 <meta property="og:description" content="Full-stack engineer. Healthcare systems, multi-tenant platforms, autonomous agent tooling." />
 <meta property="og:type" content="website" />
+<meta property="og:url" content="https://mrdahir.github.io/portfolio/" />
+<meta property="og:image" content="https://mrdahir.github.io/portfolio/assets/img/portrait.jpg" />
+<meta name="twitter:card" content="summary" />
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Bahdon Dahir","jobTitle":"Software Engineer","url":"https://mrdahir.github.io/portfolio/","image":"https://mrdahir.github.io/portfolio/assets/img/portrait.jpg","email":"mailto:dahirbahdon@gmail.com","sameAs":["https://github.com/mrdahir","https://www.linkedin.com/in/abdishakur-maxamed-b44b0a431"]}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="assets/img/portrait.webp" type="image/webp" />
 <link rel="stylesheet" href="assets/style.css" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0d10'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%23e8c07d' font-family='Georgia,serif'%3EBD%3C/text%3E%3C/svg%3E" />
+<script>document.documentElement.classList.add('js');</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2307080c'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%23e8c07d' font-family='Georgia,serif'%3EBD%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<div class="grain" aria-hidden="true"></div>
+<div class="backdrop" aria-hidden="true">
+  <div class="backdrop__glow backdrop__glow--a"></div>
+  <div class="backdrop__glow backdrop__glow--b"></div>
+  <div class="backdrop__grid"></div>
+  <div class="grain"></div>
+</div>
+<div class="progress" aria-hidden="true"><span></span></div>
 
-<header class="site-header">
-  <a class="wordmark" href="#top">BD<span>.</span></a>
-  <nav class="nav">
-    <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle colour theme">
-      <span class="theme-toggle__dot"></span>
+<!-- ───────────────────────── NAV ───────────────────────── -->
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="nav__brand" href="#top" aria-label="Bahdon Dahir, back to top">BD<span>.</span></a>
+    <div class="nav__links" id="nav-links">
+      <span class="nav__pill" aria-hidden="true"></span>
+      <a href="#work" data-section="work">Work</a>
+      <a href="#about" data-section="about">About</a>
+      <a href="#skills" data-section="skills">Skills</a>
+      <a href="#journey" data-section="journey">Journey</a>
+      <a href="#contact" data-section="contact">Contact</a>
+    </div>
+    <a class="nav__cta" href="#contact">Let's talk</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+      <span></span><span></span>
     </button>
   </nav>
 </header>
 
-<main id="top">
+<a class="float-cta" href="#contact" aria-label="Contact Bahdon">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v11H3z"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>
+  <span>Contact</span>
+</a>
+
+<main id="main">
 
   <!-- ───────────────────────── HERO ───────────────────────── -->
-  <section class="hero">
-   <div class="hero__grid">
-    <div class="hero__text">
-    <p class="hero__eyebrow reveal">Full-stack software engineer</p>
-    <h1 class="hero__title reveal">
-      I build <em>dependable</em> systems for
-      hospitals, retailers, and&nbsp;autonomous&nbsp;agents.
-    </h1>
-    <p class="hero__lede reveal">
-      Four years of shipping production software where correctness matters —
-      radiology workflows wired to a PACS, multi-tenant commerce and loyalty rails,
-      an offline-first emergency call network, and the reliability layer of an
-      autonomous coding platform.
-    </p>
-    <div class="hero__actions reveal">
-      <a class="btn btn--primary" href="#work">View selected work</a>
-      <a class="btn btn--ghost" href="https://github.com/mrdahir" rel="me noopener" target="_blank">GitHub&nbsp;&nbsp;&rarr;</a>
-      <a class="btn btn--ghost" href="#contact">Get in touch</a>
-    </div>
-    </div>
-
-    <figure class="portrait reveal">
-      <div class="portrait__frame">
-        <picture>
-          <source srcset="assets/img/bahdon.webp" type="image/webp" />
-          <img src="assets/img/bahdon.jpg" width="720" height="720" alt="Portrait of Bahdon Dahir" decoding="async" fetchpriority="high" />
-        </picture>
+  <section class="hero" id="top" aria-labelledby="hero-name">
+    <div class="hero__stage" aria-hidden="true">
+      <div class="orb-fallback">
+        <span class="orb-fallback__core"></span>
+        <span class="orb-fallback__ring orb-fallback__ring--1"></span>
+        <span class="orb-fallback__ring orb-fallback__ring--2"></span>
+        <span class="orb-fallback__ring orb-fallback__ring--3"></span>
       </div>
-      <figcaption class="portrait__caption">
-        <span class="portrait__name">Bahdon Dahir</span>
-        <span class="portrait__role">Software engineer</span>
-      </figcaption>
-    </figure>
-   </div>
+      <canvas class="scene-canvas" id="hero-canvas"></canvas>
+    </div>
 
-    <dl class="stat-row reveal">
-      <div><dt>4</dt><dd>production projects</dd></div>
-      <div><dt>18</dt><dd>projects built</dd></div>
-      <div><dt>1,300+</dt><dd>automated tests kept green</dd></div>
+    <div class="hero__inner">
+      <div class="hero__text">
+        <p class="eyebrow reveal"><span class="eyebrow__dot"></span>Full-stack software engineer · Open to engineering roles</p>
+        <h1 class="hero__name reveal" id="hero-name">
+          <span class="line"><span>Bahdon</span></span>
+          <span class="line"><span><em>Dahir</em></span></span>
+        </h1>
+        <p class="hero__headline reveal">
+          I build <em>dependable</em> systems for
+          hospitals, retailers, and&nbsp;autonomous&nbsp;agents.
+        </p>
+        <p class="hero__lede reveal">
+          Four years of shipping production software where correctness matters —
+          radiology workflows wired to a PACS, multi-tenant commerce and loyalty rails,
+          an offline-first emergency call network, and the reliability layer of an
+          autonomous coding platform.
+        </p>
+        <div class="hero__actions reveal">
+          <a class="btn btn--primary" href="#work">Explore my work <span aria-hidden="true">→</span></a>
+          <a class="btn btn--glass" href="#contact">Contact me</a>
+        </div>
+        <ul class="hero__social reveal" aria-label="Profiles">
+          <li><a href="https://github.com/mrdahir" rel="me noopener" target="_blank">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+            GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/abdishakur-maxamed-b44b0a431" rel="me noopener" target="_blank">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21H9z"/></svg>
+            LinkedIn</a></li>
+        </ul>
+      </div>
+
+      <figure class="portrait reveal" data-tilt data-tilt-max="7">
+        <div class="portrait__halo" aria-hidden="true"></div>
+        <div class="portrait__frame">
+          <picture>
+            <source srcset="assets/img/portrait.webp" type="image/webp" />
+            <img src="assets/img/portrait.jpg" width="640" height="800" alt="Portrait of Bahdon Dahir" decoding="async" fetchpriority="high" />
+          </picture>
+          <div class="portrait__sheen" aria-hidden="true"></div>
+        </div>
+        <figcaption class="portrait__caption">
+          <span class="portrait__name">Bahdon Dahir</span>
+          <span class="portrait__role">Software engineer</span>
+        </figcaption>
+        <span class="portrait__chip portrait__chip--a" aria-hidden="true">.NET 8</span>
+        <span class="portrait__chip portrait__chip--b" aria-hidden="true">Django</span>
+        <span class="portrait__chip portrait__chip--c" aria-hidden="true">LLM orchestration</span>
+      </figure>
+    </div>
+
+    <dl class="stats reveal">
+      <div class="stat"><dt data-count="4">4</dt><dd>production projects</dd></div>
+      <div class="stat"><dt data-count="18">18</dt><dd>projects built</dd></div>
+      <div class="stat"><dt data-count="1300" data-suffix="+" data-format="comma">1,300+</dt><dd>automated tests kept green</dd></div>
     </dl>
+
+    <a class="scroll-cue" href="#work" aria-label="Scroll to work"><span></span></a>
   </section>
 
   <!-- ───────────────────────── WORK ───────────────────────── -->
-  <section id="work" class="work">
-    <div class="section-head reveal">
-      <h2>Selected work</h2>
+  <section id="work" class="section work" aria-labelledby="work-title">
+    <header class="section-head reveal">
+      <p class="section-head__num">01 — Work</p>
+      <h2 id="work-title">Selected work</h2>
       <p>Production platforms first, then pilots, prototypes, and earlier client work.
         Descriptions are deliberately high-level — internals stay with the client.</p>
+    </header>
+
+    <div class="filter-bar" role="status" aria-live="polite" hidden>
+      <span>Showing projects that use <strong class="filter-bar__label"></strong></span>
+      <button type="button" class="filter-bar__clear">Show all</button>
     </div>
 
-    <!-- RIS -->
-    <article class="project reveal">
-      <div class="project__index">01</div>
-      <div class="project__body">
-        <h3 class="project__name">RIS — Radiology Information System</h3>
-        <p class="project__role">Full-stack engineer · .NET&nbsp;8 / C# · PACS integration</p>
-        <p class="project__desc">
-          An end-to-end radiology platform linking front-desk ordering, modality
-          worklists, and a radiologist interpretation desktop. It talks directly to
-          an Orthanc <abbr title="Picture Archiving and Communication System">PACS</abbr>
-          for DICOM image retrieval, drafts report impressions and narratives with
-          AI vision assistance, prints film, and packages studies to CD — all behind a
-          locked exam lifecycle that OPD physicians can follow in real time.
-        </p>
-        <ul class="project__points">
-          <li>Built the radiologist Interpretation Desktop with AI-assisted report drafting from PACS chest imaging</li>
-          <li>Implemented PACS&nbsp;↔&nbsp;RIS study back-linking, film printing, and DICOM CD packaging</li>
-          <li>Authored a two-month implementation plan for the Inpatient Ward module</li>
-        </ul>
-        <ul class="tags">
-          <li>.NET 8</li><li>C#</li><li>ASP.NET Core</li><li>Orthanc / DICOM</li><li>SQL Server</li><li>OpenAI Vision</li>
-        </ul>
+    <div class="features">
+    <article class="feature reveal" id="project-01" data-project="01">
+      <div class="feature__visual" data-tilt aria-hidden="true">
+        <div class="fv">
+          <span class="fv__plane fv__plane--1"></span>
+          <span class="fv__plane fv__plane--2"></span>
+          <span class="fv__plane fv__plane--3"></span>
+          <span class="fv__icon"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="12"/><path d="M32 4v10M32 50v10M4 32h10M50 32h10"/><circle cx="32" cy="32" r="3" class="f"/></svg></span>
+          <span class="fv__index">01</span>
+          <span class="fv__kind">Healthcare</span>
+        </div>
+      </div>
+      <div class="feature__body">
+        <p class="feature__kicker"><span>01</span> Featured</p>
+        <h3 class="feature__name">RIS <span class="feature__sub">Radiology Information System</span></h3>
+        <p class="project-role">Full-stack engineer · .NET&nbsp;8 / C# · PACS integration</p>
+        <p class="project-desc">An end-to-end radiology platform linking front-desk ordering, modality worklists, and a radiologist interpretation desktop. It talks directly to an Orthanc <abbr title="Picture Archiving and Communication System">PACS</abbr> for DICOM image retrieval, drafts report impressions and narratives with AI vision assistance, prints film, and packages studies to CD — all behind a locked exam lifecycle that OPD physicians can follow in real time.</p>
+        <ul class="project-points"><li>Built the radiologist Interpretation Desktop with AI-assisted report drafting from PACS chest imaging</li><li>Implemented PACS&nbsp;↔&nbsp;RIS study back-linking, film printing, and DICOM CD packaging</li><li>Authored a two-month implementation plan for the Inpatient Ward module</li></ul>
+        <ul class="tags" aria-label="Technologies"><li>.NET 8</li><li>C#</li><li>ASP.NET Core</li><li>Orthanc / DICOM</li><li>SQL Server</li><li>OpenAI Vision</li></ul>
       </div>
     </article>
+    <article class="feature feature--flip reveal" id="project-02" data-project="02">
+      <div class="feature__visual" data-tilt aria-hidden="true">
+        <div class="fv">
+          <span class="fv__plane fv__plane--1"></span>
+          <span class="fv__plane fv__plane--2"></span>
+          <span class="fv__plane fv__plane--3"></span>
+          <span class="fv__icon"><svg viewBox="0 0 64 64"><path d="M6 10h8l6 30h30l6-20H18"/><circle cx="24" cy="50" r="4"/><circle cx="46" cy="50" r="4"/><path d="M30 26h16M32 32h12"/></svg></span>
+          <span class="fv__index">02</span>
+          <span class="fv__kind">Commerce platform</span>
+        </div>
+      </div>
+      <div class="feature__body">
+        <p class="feature__kicker"><span>02</span> Featured</p>
+        <h3 class="feature__name">Macmiil App <span class="feature__sub">Retail, Supermarket &amp; Loyalty Platform</span></h3>
+        <p class="project-role">Full-stack engineer · Python / TypeScript · multi-tenant SaaS</p>
+        <p class="project-desc">A multi-tenant commerce platform that runs shops end to end. It brings together a supermarket point of sale and back office, a retail and wholesale app, a stock-only inventory app for central stores and branches, and an owner app that shows every branch's sales live. Each business switches on only the modules it needs, and an optional loyalty wallet lets shoppers earn and redeem points with a QR code at the till.</p>
+        <ul class="project-points"><li>Built the supermarket till: barcode scanning with several barcodes per item, items sold by weight, cashier discounts, customer credit, returns, and daily cash closing across cash and Zaad</li><li>Built an offline mode and a Tauri desktop till: sales rung up without internet wait on the computer and sync once the connection is back, each saved exactly once, and receipts print straight to the shop's receipt printer</li><li>Built purchasing and stock control: purchase orders, receiving from suppliers, supplier and customer returns, stock counts, batch and expiry tracking, and transfers between branches</li><li>Built double-entry accounting for supermarkets: chart of accounts, journals, cash and credit invoices, quotations, financial statements, and currency revaluation</li><li>Added owner reporting across branches, granular staff permissions, HR and payroll, and a super-admin console for plans and modules</li></ul>
+        <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Redis / Celery</li><li>React</li><li>TypeScript</li><li>Tauri</li><li>Multi-tenant SaaS</li></ul>
+      </div>
+    </article>
+    <article class="feature reveal" id="project-03" data-project="03">
+      <div class="feature__visual" data-tilt aria-hidden="true">
+        <div class="fv">
+          <span class="fv__plane fv__plane--1"></span>
+          <span class="fv__plane fv__plane--2"></span>
+          <span class="fv__plane fv__plane--3"></span>
+          <span class="fv__icon"><svg viewBox="0 0 64 64"><rect x="20" y="6" width="24" height="52" rx="5"/><path d="M28 50h8"/><path d="M10 22a22 22 0 0 0 0 20M4 16a30 30 0 0 0 0 32M54 22a22 22 0 0 1 0 20M60 16a30 30 0 0 1 0 32"/></svg></span>
+          <span class="fv__index">03</span>
+          <span class="fv__kind">Healthcare · offline-first</span>
+        </div>
+      </div>
+      <div class="feature__body">
+        <p class="feature__kicker"><span>03</span> Featured</p>
+        <h3 class="feature__name">Emergency Call Safety Net <span class="feature__sub">Hospital Call-Centre PWA</span></h3>
+        <p class="project-role">Solutions architect · Progressive Web App · offline-first</p>
+        <p class="project-desc">A resilient emergency-call intake system for a hospital call centre, designed around a single promise: a call can never be lost. Hospital tablets and a remote PWA capture calls into an on-device outbox that syncs when connectivity returns, with a USSD fallback for no-internet conditions and a hardened gateway in front.</p>
+        <ul class="project-points"><li>Designed offline-first capture with an on-device outbox and guaranteed delivery / retry</li><li>Specified a compact USSD fallback path for zero-connectivity scenarios</li><li>Delivered management and day-by-day technical rollout plans for an 11-week build</li></ul>
+        <ul class="tags" aria-label="Technologies"><li>.NET 8</li><li>PWA</li><li>Service Workers</li><li>USSD gateway</li><li>Offline-first</li></ul>
+      </div>
+    </article>
+    <article class="feature feature--flip reveal" id="project-04" data-project="04">
+      <div class="feature__visual" data-tilt aria-hidden="true">
+        <div class="fv">
+          <span class="fv__plane fv__plane--1"></span>
+          <span class="fv__plane fv__plane--2"></span>
+          <span class="fv__plane fv__plane--3"></span>
+          <span class="fv__icon"><svg viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="44" rx="6"/><path d="M6 20h52"/><path d="M16 32l8 6-8 6M30 44h14"/></svg></span>
+          <span class="fv__index">04</span>
+          <span class="fv__kind">AI agents</span>
+        </div>
+      </div>
+      <div class="feature__body">
+        <p class="feature__kicker"><span>04</span> Featured</p>
+        <h3 class="feature__name">cmd0 <span class="feature__sub">Autonomous Coding Agent Platform</span></h3>
+        <p class="project-role">Core contributor · Python · LLM orchestration &amp; reliability</p>
+        <p class="project-desc">An autonomous software-building platform with a planner, execution runtime, self-healing repair loop, delegation and roles system, and a policy / sandbox gateway for high-risk missions. My work centred on reliability: import-graph hygiene, test isolation, failure taxonomy, and the correctness of safety enforcement.</p>
+        <ul class="project-points"><li>Fixed planner and healer bugs that let test suites pass without a real implementation</li><li>Hardened sandbox enforcement so high-risk missions cannot bypass human-in-the-loop review</li><li>Drove circular-import and test-isolation cleanups across a 750+ test suite</li><li>Worked on plan-gated delegation between agent roles</li></ul>
+        <ul class="tags" aria-label="Technologies"><li>Python</li><li>LLM orchestration</li><li>pytest</li><li>Multi-provider (OpenAI · NVIDIA · OpenRouter)</li></ul>
+      </div>
+    </article>
+    <article class="feature reveal" id="project-05" data-project="05">
+      <div class="feature__visual" data-tilt aria-hidden="true">
+        <div class="fv">
+          <span class="fv__plane fv__plane--1"></span>
+          <span class="fv__plane fv__plane--2"></span>
+          <span class="fv__plane fv__plane--3"></span>
+          <span class="fv__icon"><svg viewBox="0 0 64 64"><circle cx="32" cy="12" r="6"/><circle cx="12" cy="48" r="6"/><circle cx="32" cy="48" r="6"/><circle cx="52" cy="48" r="6"/><path d="M32 18v24M28 17L15 43M36 17l13 26"/></svg></span>
+          <span class="fv__index">05</span>
+          <span class="fv__kind">AI agents</span>
+        </div>
+      </div>
+      <div class="feature__body">
+        <p class="feature__kicker"><span>05</span> Featured</p>
+        <h3 class="feature__name">Cmd0clip <span class="feature__sub">A Governed AI Agent Company on Paperclip</span></h3>
+        <p class="project-role">Contributor · TypeScript / Node.js · built on the open-source Paperclip agent manager</p>
+        <p class="project-desc">cmd0 run as a company of AI agents — a CEO, specialist leads, engineers, and verifiers — on top of Paperclip, the open-source app for managing AI agents at work. My additions make the agents follow a plan: no agent can hand work to another until the CEO or the human board has approved a plan, and every result has to pass both requirements and technical verification before it counts.</p>
+        <ul class="project-points"><li>Added plan-gated delegation, with plan approval reserved for the CEO agent or the board and a guard against removing blockers to skip ahead</li><li>Closed loopholes where an agent could wake another agent through a comment, an @mention, or an addressed question without an accepted plan, and logged every refused wake</li><li>Fixed lost hand-offs between reviewers by retrying a wake while the previous AI process is still exiting</li><li>Wrote the seven agent role skills, an export and import of the whole agent company without secrets, an unattended mission driver, backup and restore scripts, and CI for the server test suite</li><li>Kept an honest mission log: after a deadlock fix, a forced-repair mission finished in 33 minutes with no human help</li></ul>
+        <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li><li>Multi-agent orchestration</li><li>Claude · Codex</li><li>GitHub Actions</li></ul>
+      </div>
+    </article>
+    <article class="feature feature--flip reveal" id="project-06" data-project="06">
+      <div class="feature__visual" data-tilt aria-hidden="true">
+        <div class="fv">
+          <span class="fv__plane fv__plane--1"></span>
+          <span class="fv__plane fv__plane--2"></span>
+          <span class="fv__plane fv__plane--3"></span>
+          <span class="fv__icon"><svg viewBox="0 0 64 64"><path d="M32 58s18-18 18-32a18 18 0 0 0-36 0c0 14 18 32 18 32z"/><path d="M32 16v12"/><circle cx="32" cy="34" r="2" class="f"/></svg></span>
+          <span class="fv__index">06</span>
+          <span class="fv__kind">Public safety</span>
+        </div>
+      </div>
+      <div class="feature__body">
+        <p class="feature__kicker"><span>06</span> Featured</p>
+        <h3 class="feature__name">Badbaado <span class="feature__sub">Emergency Alert Platform for Somaliland</span></h3>
+        <p class="project-role">Full-stack engineer · Django / Next.js / React Native · geospatial alerts</p>
+        <p class="project-desc">A civic public-safety platform (<em>badbaado</em> is Somali for “rescue”). Citizens report hazards with a photo and GPS location from a mobile app, even when offline; the platform alerts everyone nearby by push notification and SMS, and authorities triage incidents on a live map dashboard. Government notices can be broadcast to the public, and every action is kept in an audit trail.</p>
+        <ul class="project-points"><li>Built a proximity alert pipeline that finds citizens within a radius (PostGIS) and sends push and SMS alerts in parallel</li><li>Shipped a React Native citizen app with ID-based onboarding, SMS one-time codes, and an offline report queue</li><li>Built the Next.js authority dashboard with a live incident map, KPI charts, and responder assignment over WebSockets</li></ul>
+        <ul class="tags" aria-label="Technologies"><li>Django</li><li>DRF</li><li>PostGIS</li><li>Celery</li><li>Channels</li><li>Next.js</li><li>React Native</li><li>Docker</li></ul>
+      </div>
+    </article>
+    </div>
 
-    <!-- Macmiil App -->
-    <article class="project reveal">
-      <div class="project__index">02</div>
-      <div class="project__body">
-        <h3 class="project__name">Macmiil App — Retail, Supermarket &amp; Loyalty Platform</h3>
-        <p class="project__role">Full-stack engineer · Python / TypeScript · multi-tenant SaaS</p>
-        <p class="project__desc">
-          A multi-tenant commerce platform that runs shops end to end. It brings
-          together a supermarket point of sale and back office, a retail and wholesale
-          app, a stock-only inventory app for central stores and branches, and an owner
-          app that shows every branch's sales live. Each business switches on only the
-          modules it needs, and an optional loyalty wallet lets shoppers earn and
-          redeem points with a QR code at the till.
-        </p>
-        <ul class="project__points">
-          <li>Built the supermarket till: barcode scanning with several barcodes per item, items sold by weight, cashier discounts, customer credit, returns, and daily cash closing across cash and Zaad</li>
-          <li>Built an offline mode and a Tauri desktop till: sales rung up without internet wait on the computer and sync once the connection is back, each saved exactly once, and receipts print straight to the shop's receipt printer</li>
-          <li>Built purchasing and stock control: purchase orders, receiving from suppliers, supplier and customer returns, stock counts, batch and expiry tracking, and transfers between branches</li>
-          <li>Built double-entry accounting for supermarkets: chart of accounts, journals, cash and credit invoices, quotations, financial statements, and currency revaluation</li>
-          <li>Added owner reporting across branches, granular staff permissions, HR and payroll, and a super-admin console for plans and modules</li>
-        </ul>
-        <ul class="tags">
-          <li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Redis / Celery</li><li>React</li><li>TypeScript</li><li>Tauri</li><li>Multi-tenant SaaS</li>
-        </ul>
-      </div>
-    </article>
-
-    <!-- Emergency Call Safety Net -->
-    <article class="project reveal">
-      <div class="project__index">03</div>
-      <div class="project__body">
-        <h3 class="project__name">Emergency Call Safety Net — Hospital Call-Centre PWA</h3>
-        <p class="project__role">Solutions architect · Progressive Web App · offline-first</p>
-        <p class="project__desc">
-          A resilient emergency-call intake system for a hospital call centre,
-          designed around a single promise: a call can never be lost. Hospital
-          tablets and a remote PWA capture calls into an on-device outbox that syncs
-          when connectivity returns, with a USSD fallback for no-internet conditions
-          and a hardened gateway in front.
-        </p>
-        <ul class="project__points">
-          <li>Designed offline-first capture with an on-device outbox and guaranteed delivery / retry</li>
-          <li>Specified a compact USSD fallback path for zero-connectivity scenarios</li>
-          <li>Delivered management and day-by-day technical rollout plans for an 11-week build</li>
-        </ul>
-        <ul class="tags">
-          <li>.NET 8</li><li>PWA</li><li>Service Workers</li><li>USSD gateway</li><li>Offline-first</li>
-        </ul>
-      </div>
-    </article>
-
-    <!-- cmd0 -->
-    <article class="project reveal">
-      <div class="project__index">04</div>
-      <div class="project__body">
-        <h3 class="project__name">cmd0 — Autonomous Coding Agent Platform</h3>
-        <p class="project__role">Core contributor · Python · LLM orchestration &amp; reliability</p>
-        <p class="project__desc">
-          An autonomous software-building platform with a planner, execution runtime,
-          self-healing repair loop, delegation and roles system, and a policy /
-          sandbox gateway for high-risk missions. My work centred on reliability:
-          import-graph hygiene, test isolation, failure taxonomy, and the correctness
-          of safety enforcement.
-        </p>
-        <ul class="project__points">
-          <li>Fixed planner and healer bugs that let test suites pass without a real implementation</li>
-          <li>Hardened sandbox enforcement so high-risk missions cannot bypass human-in-the-loop review</li>
-          <li>Drove circular-import and test-isolation cleanups across a 750+ test suite</li>
-          <li>Worked on plan-gated delegation between agent roles</li>
-        </ul>
-        <ul class="tags">
-          <li>Python</li><li>LLM orchestration</li><li>pytest</li><li>Multi-provider (OpenAI · NVIDIA · OpenRouter)</li>
-        </ul>
-      </div>
-    </article>
-    <!-- Cmd0clip -->
-    <article class="project reveal">
-      <div class="project__index">05</div>
-      <div class="project__body">
-        <h3 class="project__name">Cmd0clip — A Governed AI Agent Company on Paperclip</h3>
-        <p class="project__role">Contributor · TypeScript / Node.js · built on the open-source Paperclip agent manager</p>
-        <p class="project__desc">
-          cmd0 run as a company of AI agents — a CEO, specialist leads, engineers, and
-          verifiers — on top of Paperclip, the open-source app for managing AI agents at
-          work. My additions make the agents follow a plan: no agent can hand work to
-          another until the CEO or the human board has approved a plan, and every result
-          has to pass both requirements and technical verification before it counts.
-        </p>
-        <ul class="project__points">
-          <li>Added plan-gated delegation, with plan approval reserved for the CEO agent or the board and a guard against removing blockers to skip ahead</li>
-          <li>Closed loopholes where an agent could wake another agent through a comment, an @mention, or an addressed question without an accepted plan, and logged every refused wake</li>
-          <li>Fixed lost hand-offs between reviewers by retrying a wake while the previous AI process is still exiting</li>
-          <li>Wrote the seven agent role skills, an export and import of the whole agent company without secrets, an unattended mission driver, backup and restore scripts, and CI for the server test suite</li>
-          <li>Kept an honest mission log: after a deadlock fix, a forced-repair mission finished in 33 minutes with no human help</li>
-        </ul>
-        <ul class="tags">
-          <li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li><li>Multi-agent orchestration</li><li>Claude · Codex</li><li>GitHub Actions</li>
-        </ul>
-      </div>
-    </article>
-
-    <!-- Badbaado -->
-    <article class="project reveal">
-      <div class="project__index">06</div>
-      <div class="project__body">
-        <h3 class="project__name">Badbaado — Emergency Alert Platform for Somaliland</h3>
-        <p class="project__role">Full-stack engineer · Django / Next.js / React Native · geospatial alerts</p>
-        <p class="project__desc">
-          A civic public-safety platform (<em>badbaado</em> is Somali for “rescue”).
-          Citizens report hazards with a photo and GPS location from a mobile app,
-          even when offline; the platform alerts everyone nearby by push notification
-          and SMS, and authorities triage incidents on a live map dashboard.
-          Government notices can be broadcast to the public, and every action is kept
-          in an audit trail.
-        </p>
-        <ul class="project__points">
-          <li>Built a proximity alert pipeline that finds citizens within a radius (PostGIS) and sends push and SMS alerts in parallel</li>
-          <li>Shipped a React Native citizen app with ID-based onboarding, SMS one-time codes, and an offline report queue</li>
-          <li>Built the Next.js authority dashboard with a live incident map, KPI charts, and responder assignment over WebSockets</li>
-        </ul>
-        <ul class="tags">
-          <li>Django</li><li>DRF</li><li>PostGIS</li><li>Celery</li><li>Channels</li><li>Next.js</li><li>React Native</li><li>Docker</li>
-        </ul>
-      </div>
-    </article>
-
-    <!-- SecureExam -->
-    <article class="project reveal">
-      <div class="project__index">07</div>
-      <div class="project__body">
-        <h3 class="project__name">SecureExam — Practical Coding Assessment Kiosk</h3>
-        <p class="project__role">Full-stack engineer · C# / WPF · Docker · pilot</p>
-        <p class="project__desc">
-          A locked-down exam environment for hands-on technical assessments.
-          Candidates work in a fullscreen desktop shell with a code editor, their
-          answers are graded automatically against hidden tests, and an examiner
-          follows every candidate from one monitor on the local network.
-        </p>
-        <ul class="project__points">
-          <li>Built the fullscreen WPF candidate shell with an embedded Monaco editor and visible practice tests</li>
-          <li>Graded submissions against hidden tests in isolated Docker containers, with weighted provisional marks</li>
-          <li>Added a LAN examiner monitor with PIN enrollment and interviewer review for multi-PC sessions</li>
-        </ul>
-        <ul class="tags">
-          <li>C#</li><li>.NET</li><li>WPF</li><li>Monaco</li><li>Docker</li><li>PostgreSQL</li>
-        </ul>
-      </div>
-    </article>
-
-    <!-- GabPay -->
-    <article class="project reveal">
-      <div class="project__index">08</div>
-      <div class="project__body">
-        <h3 class="project__name">GabPay — Wedding Gift Cards with Mobile-Money Name Check</h3>
-        <p class="project__role">Prototype · Django / Next.js</p>
-        <p class="project__desc">
-          A prototype that helps a wedding organizer hand out gift cards as one-use
-          QR codes. The organizer sets gift categories and budgets per currency and
-          prints the cards as a PDF; a guest scans one and confirms the ZAAD
-          receiver's name before sending a gift. It never moves money itself.
-        </p>
-        <ul class="project__points">
-          <li>Built print-ready A4 QR card batches with per-currency budget reservation and batch release</li>
-          <li>Kept one-use tokens out of server logs and stored only their hashes</li>
-          <li>Tested the name-check step against a mocked provider so no live financial action runs in tests</li>
-        </ul>
-        <ul class="tags">
-          <li>Django</li><li>Next.js</li><li>TypeScript</li><li>QR codes</li><li>Mobile money</li>
-        </ul>
-      </div>
-    </article>
-    <!-- CareAI -->
-    <article class="project reveal">
-      <div class="project__index">09</div>
-      <div class="project__body">
-        <h3 class="project__name">CareAI — Reproductive Health Assistant for Sub-Saharan Africa</h3>
-        <p class="project__role">Full-stack engineer · Python / TypeScript · AI assistant</p>
-        <p class="project__desc">
-          A multilingual health assistant that gives people in Sub-Saharan Africa
-          reliable information on reproductive health and family planning. Users chat
-          with it in English, Kiswahili, Amharic, French, or Somali; it recommends
-          contraceptive options that fit their situation, fact-checks common myths
-          against a structured evidence base, and gives programme teams insight from
-          their monitoring data.
-        </p>
-        <ul class="project__points">
-          <li>Built streaming AI chat with a choice of model providers and a knowledge-base fallback that still answers when no AI service is available</li>
-          <li>Implemented rule-based contraceptive matching using regional data, plus an evidence-backed myth buster</li>
-          <li>Localised both the interface and the AI responses into five languages, including Somali</li>
-        </ul>
-        <ul class="tags">
-          <li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li><li>Tailwind</li><li>Gemini / Groq</li>
-        </ul>
-      </div>
-    </article>
-
-    <!-- RaadiHotels -->
-    <article class="project reveal">
-      <div class="project__index">10</div>
-      <div class="project__body">
-        <h3 class="project__name">RaadiHotels — Hotel &amp; Property Booking Marketplace</h3>
-        <p class="project__role">Full-stack engineer · Django · bookings &amp; payments</p>
-        <p class="project__desc">
-          A marketplace where guests search hotels and short-stay properties, check
-          live availability, and book a stay, while property owners manage listings,
-          prices, and incoming bookings. Bookings currently confirm instantly with
-          payment at the property, and the booking engine is built so online payment
-          can be switched on later without changing the flow.
-        </p>
-        <ul class="project__points">
-          <li>Designed an atomic, idempotent booking service that locks availability rows so two guests can never book the same night</li>
-          <li>Built day-by-day pricing with the platform commission recorded permanently on each booking, and a clear booking state machine from request to check-out</li>
-          <li>Added guest–host messaging, reviews, notifications, search, and a self-service account deletion request for data privacy</li>
-        </ul>
-        <ul class="tags">
-          <li>Python</li><li>Django</li><li>HTMX</li><li>PostgreSQL</li><li>Docker</li><li>nginx</li>
-        </ul>
-      </div>
-    </article>
-
-    <!-- Private Journal -->
-    <article class="project reveal">
-      <div class="project__index">11</div>
-      <div class="project__body">
-        <h3 class="project__name">Private Journal — Members-only Publishing Platform</h3>
-        <p class="project__role">Full-stack engineer · Django · Tailwind</p>
-        <p class="project__desc">
-          A private online journal where an author publishes articles to an approved
-          circle of readers. New members sign up and wait for approval before they can
-          read; the author writes posts with cover images, categories, drafts, and
-          scheduled publishing, and readers can like and comment, with every comment
-          moderated before it appears.
-        </p>
-        <ul class="project__points">
-          <li>Built member approval, draft and publish workflows, categories, likes, and moderated comments</li>
-          <li>Designed a clean, readable editorial front end in Tailwind with light and dark modes and an offline page</li>
-          <li>Prepared the production build and deployment to shared hosting</li>
-        </ul>
-        <ul class="tags">
-          <li>Python</li><li>Django</li><li>Tailwind CSS</li><li>SQLite</li>
-        </ul>
-      </div>
-    </article>
-
-    <!-- WhatsApp shopping demo -->
-    <article class="project reveal">
-      <div class="project__index">12</div>
-      <div class="project__body">
-        <h3 class="project__name">Hargeisa Mart — WhatsApp Shopping Demo</h3>
-        <p class="project__role">Front-end developer · HTML / CSS / JavaScript</p>
-        <p class="project__desc">
-          An interactive demo that shows how a shop can sell entirely inside a
-          WhatsApp-style chat. Customers tap through quick-reply options to browse a
-          catalogue of shoes, clothing, phones, and accessories, see product details,
-          build a basket, and place an order, all in a familiar chat interface that
-          runs in the browser.
-        </p>
-        <ul class="project__points">
-          <li>Built a scripted, tap-to-reply chat flow that walks a customer from greeting to checkout</li>
-          <li>Created a product catalogue with descriptions and hand-drawn SVG product icons</li>
-          <li>Published it as a static site so shop owners can try the experience on their own phone</li>
-        </ul>
-        <ul class="tags">
-          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li>
-        </ul>
-      </div>
-    </article>
-
-    <!-- Retail shop management -->
-    <article class="project reveal">
-      <div class="project__index">13</div>
-      <div class="project__body">
-        <h3 class="project__name">Retail Shop Management System</h3>
-        <p class="project__role">Full-stack engineer · Django · multi-currency retail</p>
-        <p class="project__desc">
-          A complete point-of-sale and back-office system for retail shops in
-          Somaliland, used and refined over several versions. Owners see revenue,
-          profit, and stock at a glance; staff sell, restock, and track customer debts;
-          and every transaction can be recorded in US dollars or Somaliland shillings
-          with a configurable exchange rate.
-        </p>
-        <ul class="project__points">
-          <li>Built role-based access where owners see profit and purchase prices while staff get only the permissions they need, such as selling or restocking</li>
-          <li>Implemented sales with product search, customer records, partial payments, and outstanding-debt tracking</li>
-          <li>Delivered a live dashboard with daily revenue, weekly sales charts, top sellers, low-stock alerts, and an activity audit trail</li>
-        </ul>
-        <ul class="tags">
-          <li>Python</li><li>Django</li><li>Chart.js</li><li>SQLite / PostgreSQL</li><li>Multi-currency</li>
-        </ul>
-      </div>
-    </article>
-
-    <!-- Grocery and supermarket -->
-    <article class="project reveal">
-      <div class="project__index">14</div>
-      <div class="project__body">
-        <h3 class="project__name">Grocery &amp; Supermarket Management System</h3>
-        <p class="project__role">Full-stack engineer · Django · multi-branch retail</p>
-        <p class="project__desc">
-          A management system for a business that runs both grocery and supermarket
-          branches. Each branch keeps its own inventory and sales, while managers get a
-          combined dashboard across the business, and staff accounts are tied to the
-          branch they work in.
-        </p>
-        <ul class="project__points">
-          <li>Modelled branches, products, inventory, and transactions so each store type can be run separately and reported together</li>
-          <li>Built the management dashboard and staff user profiles</li>
-          <li>Wrote data migration and sample-data tools to move existing records into the new system</li>
-        </ul>
-        <ul class="tags">
-          <li>Python</li><li>Django</li><li>SQLite</li>
-        </ul>
-      </div>
-    </article>
-
-    <!-- Gym membership -->
-    <article class="project reveal">
-      <div class="project__index">15</div>
-      <div class="project__body">
-        <h3 class="project__name">Gym Membership Manager</h3>
-        <p class="project__role">Full-stack engineer · Django</p>
-        <p class="project__desc">
-          A system for a gym to register members, record what they paid and in which
-          currency, and keep track of when each membership runs out. Staff accounts can
-          be created by the owner, and the system checks membership expiry
-          automatically so renewals are never missed.
-        </p>
-        <ul class="project__points">
-          <li>Built member registration with membership duration, emergency contact, payment method, and amount in multiple currencies</li>
-          <li>Added an automated membership-expiry check that flags members who need to renew</li>
-          <li>Created owner-managed staff accounts</li>
-        </ul>
-        <ul class="tags">
-          <li>Python</li><li>Django</li><li>SQLite</li>
-        </ul>
-      </div>
-    </article>
-
-    <!-- Physiotherapy clinic -->
-    <article class="project reveal">
-      <div class="project__index">16</div>
-      <div class="project__body">
-        <h3 class="project__name">Physiotherapy Clinic Website &amp; Patient Lessons</h3>
-        <p class="project__role">Full-stack engineer · Django</p>
-        <p class="project__desc">
-          A website for a physiotherapy clinic that presents its treatments and patient
-          testimonials and adds a learning area where signed-in patients follow
-          exercise and recovery lessons between visits. Clinic staff manage the content
-          themselves through an admin panel.
-        </p>
-        <ul class="project__points">
-          <li>Built treatment and testimonial pages managed by clinic staff</li>
-          <li>Added a signed-in learning area with structured patient lessons</li>
-          <li>Added staff sign-in so the clinic updates treatments and testimonials without a developer</li>
-        </ul>
-        <ul class="tags">
-          <li>Python</li><li>Django</li><li>HTML / CSS</li>
-        </ul>
-      </div>
-    </article>
-
-    <!-- Daily statistics reporter -->
-    <article class="project reveal">
-      <div class="project__index">17</div>
-      <div class="project__body">
-        <h3 class="project__name">Daily Statistics Reporter</h3>
-        <p class="project__role">Software developer · C# / Python · reporting automation</p>
-        <p class="project__desc">
-          An automation tool that produces a daily statistics report without anyone
-          compiling it by hand. Every day it pulls the figures from a PostgreSQL
-          database, builds a formatted report, and emails it to the people who need it.
-          It started as a C# console application and was later rebuilt in Python.
-        </p>
-        <ul class="project__points">
-          <li>Called PostgreSQL functions to collect the day's figures and exported them to CSV and Excel</li>
-          <li>Generated formatted Excel reports and emailed them automatically with attachments</li>
-          <li>Added self-updating releases so every installed copy picks up the newest version</li>
-        </ul>
-        <ul class="tags">
-          <li>C#</li><li>Python</li><li>PostgreSQL</li><li>pandas</li><li>openpyxl</li>
-        </ul>
-      </div>
-    </article>
-
-    <!-- Shire Dental -->
-    <article class="project reveal">
-      <div class="project__index">18</div>
-      <div class="project__body">
-        <h3 class="project__name">Shire Dental — Dental Clinic Management Website</h3>
-        <p class="project__role">Full-stack developer · Django</p>
-        <p class="project__desc">
-          A website and management system for a dental clinic. Patients read about the
-          clinic's doctors and prices and book appointments online, while the clinic
-          keeps records of its doctors, patients, and appointments in one place and
-          publishes news on its blog.
-        </p>
-        <ul class="project__points">
-          <li>Built doctor, patient, and appointment records with online booking</li>
-          <li>Added public pages for doctors, pricing, and a clinic blog</li>
-          <li>Prepared it for cloud deployment</li>
-        </ul>
-        <ul class="tags">
-          <li>Python</li><li>Django</li><li>HTML / CSS</li>
-        </ul>
-      </div>
-    </article>
+    <h3 class="subhead reveal">More projects</h3>
+    <div class="cards">
+      <article class="card reveal" id="project-07" data-project="07" data-tilt>
+        <div class="card__glare" aria-hidden="true"></div>
+        <p class="card__index">07</p>
+        <h3 class="card__name">SecureExam <span class="card__sub">Practical Coding Assessment Kiosk</span></h3>
+        <p class="project-role">Full-stack engineer · C# / WPF · Docker · pilot</p>
+        <p class="project-desc">A locked-down exam environment for hands-on technical assessments. Candidates work in a fullscreen desktop shell with a code editor, their answers are graded automatically against hidden tests, and an examiner follows every candidate from one monitor on the local network.</p>
+        <details class="card__more">
+          <summary>Highlights</summary>
+          <ul class="project-points"><li>Built the fullscreen WPF candidate shell with an embedded Monaco editor and visible practice tests</li><li>Graded submissions against hidden tests in isolated Docker containers, with weighted provisional marks</li><li>Added a LAN examiner monitor with PIN enrollment and interviewer review for multi-PC sessions</li></ul>
+        </details>
+        <ul class="tags" aria-label="Technologies"><li>C#</li><li>.NET</li><li>WPF</li><li>Monaco</li><li>Docker</li><li>PostgreSQL</li></ul>
+      </article>
+      <article class="card reveal" id="project-08" data-project="08" data-tilt>
+        <div class="card__glare" aria-hidden="true"></div>
+        <p class="card__index">08</p>
+        <h3 class="card__name">GabPay <span class="card__sub">Wedding Gift Cards with Mobile-Money Name Check</span></h3>
+        <p class="project-role">Prototype · Django / Next.js</p>
+        <p class="project-desc">A prototype that helps a wedding organizer hand out gift cards as one-use QR codes. The organizer sets gift categories and budgets per currency and prints the cards as a PDF; a guest scans one and confirms the ZAAD receiver's name before sending a gift. It never moves money itself.</p>
+        <details class="card__more">
+          <summary>Highlights</summary>
+          <ul class="project-points"><li>Built print-ready A4 QR card batches with per-currency budget reservation and batch release</li><li>Kept one-use tokens out of server logs and stored only their hashes</li><li>Tested the name-check step against a mocked provider so no live financial action runs in tests</li></ul>
+        </details>
+        <ul class="tags" aria-label="Technologies"><li>Django</li><li>Next.js</li><li>TypeScript</li><li>QR codes</li><li>Mobile money</li></ul>
+      </article>
+      <article class="card reveal" id="project-09" data-project="09" data-tilt>
+        <div class="card__glare" aria-hidden="true"></div>
+        <p class="card__index">09</p>
+        <h3 class="card__name">CareAI <span class="card__sub">Reproductive Health Assistant for Sub-Saharan Africa</span></h3>
+        <p class="project-role">Full-stack engineer · Python / TypeScript · AI assistant</p>
+        <p class="project-desc">A multilingual health assistant that gives people in Sub-Saharan Africa reliable information on reproductive health and family planning. Users chat with it in English, Kiswahili, Amharic, French, or Somali; it recommends contraceptive options that fit their situation, fact-checks common myths against a structured evidence base, and gives programme teams insight from their monitoring data.</p>
+        <details class="card__more">
+          <summary>Highlights</summary>
+          <ul class="project-points"><li>Built streaming AI chat with a choice of model providers and a knowledge-base fallback that still answers when no AI service is available</li><li>Implemented rule-based contraceptive matching using regional data, plus an evidence-backed myth buster</li><li>Localised both the interface and the AI responses into five languages, including Somali</li></ul>
+        </details>
+        <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li><li>Tailwind</li><li>Gemini / Groq</li></ul>
+      </article>
+      <article class="card reveal" id="project-10" data-project="10" data-tilt>
+        <div class="card__glare" aria-hidden="true"></div>
+        <p class="card__index">10</p>
+        <h3 class="card__name">RaadiHotels <span class="card__sub">Hotel &amp; Property Booking Marketplace</span></h3>
+        <p class="project-role">Full-stack engineer · Django · bookings &amp; payments</p>
+        <p class="project-desc">A marketplace where guests search hotels and short-stay properties, check live availability, and book a stay, while property owners manage listings, prices, and incoming bookings. Bookings currently confirm instantly with payment at the property, and the booking engine is built so online payment can be switched on later without changing the flow.</p>
+        <details class="card__more">
+          <summary>Highlights</summary>
+          <ul class="project-points"><li>Designed an atomic, idempotent booking service that locks availability rows so two guests can never book the same night</li><li>Built day-by-day pricing with the platform commission recorded permanently on each booking, and a clear booking state machine from request to check-out</li><li>Added guest–host messaging, reviews, notifications, search, and a self-service account deletion request for data privacy</li></ul>
+        </details>
+        <ul class="tags" aria-label="Technologies"><li>Python</li><li>Django</li><li>HTMX</li><li>PostgreSQL</li><li>Docker</li><li>nginx</li></ul>
+      </article>
+      <article class="card reveal" id="project-11" data-project="11" data-tilt>
+        <div class="card__glare" aria-hidden="true"></div>
+        <p class="card__index">11</p>
+        <h3 class="card__name">Private Journal <span class="card__sub">Members-only Publishing Platform</span></h3>
+        <p class="project-role">Full-stack engineer · Django · Tailwind</p>
+        <p class="project-desc">A private online journal where an author publishes articles to an approved circle of readers. New members sign up and wait for approval before they can read; the author writes posts with cover images, categories, drafts, and scheduled publishing, and readers can like and comment, with every comment moderated before it appears.</p>
+        <details class="card__more">
+          <summary>Highlights</summary>
+          <ul class="project-points"><li>Built member approval, draft and publish workflows, categories, likes, and moderated comments</li><li>Designed a clean, readable editorial front end in Tailwind with light and dark modes and an offline page</li><li>Prepared the production build and deployment to shared hosting</li></ul>
+        </details>
+        <ul class="tags" aria-label="Technologies"><li>Python</li><li>Django</li><li>Tailwind CSS</li><li>SQLite</li></ul>
+      </article>
+      <article class="card reveal" id="project-12" data-project="12" data-tilt>
+        <div class="card__glare" aria-hidden="true"></div>
+        <p class="card__index">12</p>
+        <h3 class="card__name">Hargeisa Mart <span class="card__sub">WhatsApp Shopping Demo</span></h3>
+        <p class="project-role">Front-end developer · HTML / CSS / JavaScript</p>
+        <p class="project-desc">An interactive demo that shows how a shop can sell entirely inside a WhatsApp-style chat. Customers tap through quick-reply options to browse a catalogue of shoes, clothing, phones, and accessories, see product details, build a basket, and place an order, all in a familiar chat interface that runs in the browser.</p>
+        <details class="card__more">
+          <summary>Highlights</summary>
+          <ul class="project-points"><li>Built a scripted, tap-to-reply chat flow that walks a customer from greeting to checkout</li><li>Created a product catalogue with descriptions and hand-drawn SVG product icons</li><li>Published it as a static site so shop owners can try the experience on their own phone</li></ul>
+        </details>
+        <ul class="tags" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li></ul>
+      </article>
+      <article class="card reveal" id="project-13" data-project="13" data-tilt>
+        <div class="card__glare" aria-hidden="true"></div>
+        <p class="card__index">13</p>
+        <h3 class="card__name">Retail Shop Management System</h3>
+        <p class="project-role">Full-stack engineer · Django · multi-currency retail</p>
+        <p class="project-desc">A complete point-of-sale and back-office system for retail shops in Somaliland, used and refined over several versions. Owners see revenue, profit, and stock at a glance; staff sell, restock, and track customer debts; and every transaction can be recorded in US dollars or Somaliland shillings with a configurable exchange rate.</p>
+        <details class="card__more">
+          <summary>Highlights</summary>
+          <ul class="project-points"><li>Built role-based access where owners see profit and purchase prices while staff get only the permissions they need, such as selling or restocking</li><li>Implemented sales with product search, customer records, partial payments, and outstanding-debt tracking</li><li>Delivered a live dashboard with daily revenue, weekly sales charts, top sellers, low-stock alerts, and an activity audit trail</li></ul>
+        </details>
+        <ul class="tags" aria-label="Technologies"><li>Python</li><li>Django</li><li>Chart.js</li><li>SQLite / PostgreSQL</li><li>Multi-currency</li></ul>
+      </article>
+      <article class="card reveal" id="project-14" data-project="14" data-tilt>
+        <div class="card__glare" aria-hidden="true"></div>
+        <p class="card__index">14</p>
+        <h3 class="card__name">Grocery &amp; Supermarket Management System</h3>
+        <p class="project-role">Full-stack engineer · Django · multi-branch retail</p>
+        <p class="project-desc">A management system for a business that runs both grocery and supermarket branches. Each branch keeps its own inventory and sales, while managers get a combined dashboard across the business, and staff accounts are tied to the branch they work in.</p>
+        <details class="card__more">
+          <summary>Highlights</summary>
+          <ul class="project-points"><li>Modelled branches, products, inventory, and transactions so each store type can be run separately and reported together</li><li>Built the management dashboard and staff user profiles</li><li>Wrote data migration and sample-data tools to move existing records into the new system</li></ul>
+        </details>
+        <ul class="tags" aria-label="Technologies"><li>Python</li><li>Django</li><li>SQLite</li></ul>
+      </article>
+      <article class="card reveal" id="project-15" data-project="15" data-tilt>
+        <div class="card__glare" aria-hidden="true"></div>
+        <p class="card__index">15</p>
+        <h3 class="card__name">Gym Membership Manager</h3>
+        <p class="project-role">Full-stack engineer · Django</p>
+        <p class="project-desc">A system for a gym to register members, record what they paid and in which currency, and keep track of when each membership runs out. Staff accounts can be created by the owner, and the system checks membership expiry automatically so renewals are never missed.</p>
+        <details class="card__more">
+          <summary>Highlights</summary>
+          <ul class="project-points"><li>Built member registration with membership duration, emergency contact, payment method, and amount in multiple currencies</li><li>Added an automated membership-expiry check that flags members who need to renew</li><li>Created owner-managed staff accounts</li></ul>
+        </details>
+        <ul class="tags" aria-label="Technologies"><li>Python</li><li>Django</li><li>SQLite</li></ul>
+      </article>
+      <article class="card reveal" id="project-16" data-project="16" data-tilt>
+        <div class="card__glare" aria-hidden="true"></div>
+        <p class="card__index">16</p>
+        <h3 class="card__name">Physiotherapy Clinic Website &amp; Patient Lessons</h3>
+        <p class="project-role">Full-stack engineer · Django</p>
+        <p class="project-desc">A website for a physiotherapy clinic that presents its treatments and patient testimonials and adds a learning area where signed-in patients follow exercise and recovery lessons between visits. Clinic staff manage the content themselves through an admin panel.</p>
+        <details class="card__more">
+          <summary>Highlights</summary>
+          <ul class="project-points"><li>Built treatment and testimonial pages managed by clinic staff</li><li>Added a signed-in learning area with structured patient lessons</li><li>Added staff sign-in so the clinic updates treatments and testimonials without a developer</li></ul>
+        </details>
+        <ul class="tags" aria-label="Technologies"><li>Python</li><li>Django</li><li>HTML / CSS</li></ul>
+      </article>
+      <article class="card reveal" id="project-17" data-project="17" data-tilt>
+        <div class="card__glare" aria-hidden="true"></div>
+        <p class="card__index">17</p>
+        <h3 class="card__name">Daily Statistics Reporter</h3>
+        <p class="project-role">Software developer · C# / Python · reporting automation</p>
+        <p class="project-desc">An automation tool that produces a daily statistics report without anyone compiling it by hand. Every day it pulls the figures from a PostgreSQL database, builds a formatted report, and emails it to the people who need it. It started as a C# console application and was later rebuilt in Python.</p>
+        <details class="card__more">
+          <summary>Highlights</summary>
+          <ul class="project-points"><li>Called PostgreSQL functions to collect the day's figures and exported them to CSV and Excel</li><li>Generated formatted Excel reports and emailed them automatically with attachments</li><li>Added self-updating releases so every installed copy picks up the newest version</li></ul>
+        </details>
+        <ul class="tags" aria-label="Technologies"><li>C#</li><li>Python</li><li>PostgreSQL</li><li>pandas</li><li>openpyxl</li></ul>
+      </article>
+      <article class="card reveal" id="project-18" data-project="18" data-tilt>
+        <div class="card__glare" aria-hidden="true"></div>
+        <p class="card__index">18</p>
+        <h3 class="card__name">Shire Dental <span class="card__sub">Dental Clinic Management Website</span></h3>
+        <p class="project-role">Full-stack developer · Django</p>
+        <p class="project-desc">A website and management system for a dental clinic. Patients read about the clinic's doctors and prices and book appointments online, while the clinic keeps records of its doctors, patients, and appointments in one place and publishes news on its blog.</p>
+        <details class="card__more">
+          <summary>Highlights</summary>
+          <ul class="project-points"><li>Built doctor, patient, and appointment records with online booking</li><li>Added public pages for doctors, pricing, and a clinic blog</li><li>Prepared it for cloud deployment</li></ul>
+        </details>
+        <ul class="tags" aria-label="Technologies"><li>Python</li><li>Django</li><li>HTML / CSS</li></ul>
+      </article>
+    </div>
   </section>
 
   <!-- ───────────────────────── ABOUT ───────────────────────── -->
-  <section id="about" class="about">
-    <div class="section-head reveal"><h2>About</h2></div>
+  <section id="about" class="section about" aria-labelledby="about-title">
+    <header class="section-head reveal">
+      <p class="section-head__num">02 — About</p>
+      <h2 id="about-title">Software where a mistake has a cost</h2>
+    </header>
     <div class="about__grid">
-      <div class="about__prose reveal">
-        <p>
+      <div class="about__prose glass reveal" data-tilt data-tilt-max="3">
+        <p class="about__lead">
           I&nbsp;work across the stack, with a bias toward the systems where a
           mistake has a cost — clinical workflows, payments, and automation that
           runs unattended. That means I&nbsp;care as much about the test suite,
@@ -538,38 +444,187 @@
           autonomous agent from marking broken work as done.
         </p>
       </div>
-      <div class="about__side reveal">
-        <h3>Toolbox</h3>
-        <ul class="skills">
-          <li>C# · .NET 8 · ASP.NET Core · WPF</li>
-          <li>Python · Django · pytest</li>
-          <li>TypeScript · React · Next.js</li>
-          <li>Tauri desktop apps</li>
-          <li>PostgreSQL · PostGIS · SQL Server</li>
-          <li>Docker</li>
-          <li>PACS / DICOM / Orthanc</li>
-          <li>PWA · Service Workers · offline-first</li>
-          <li>LLM orchestration &amp; evaluation</li>
-          <li>Multi-tenant architecture</li>
+      <div class="about__focus">
+        <h3 class="about__h">Areas of focus</h3>
+        <ul class="focus">
+          <li class="focus__item reveal">
+            <span class="focus__icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M26 8h12v18h18v12H38v18H26V38H8V26h18z"/></svg></span>
+            <div><h4>Healthcare software</h4><p>Radiology, emergency call intake, clinic systems, and a reproductive health assistant.</p></div>
+          </li>
+          <li class="focus__item reveal">
+            <span class="focus__icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 14h48v36H8zM8 26h48M16 40h12"/></svg></span>
+            <div><h4>Commerce &amp; payments platforms</h4><p>Multi-tenant retail, supermarket accounting, loyalty, bookings, and mobile-money flows.</p></div>
+          </li>
+          <li class="focus__item reveal">
+            <span class="focus__icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 6l5 17 17 5-17 5-5 17-5-17-17-5 17-5z"/></svg></span>
+            <div><h4>Agent reliability</h4><p>Planner and healer fixes, sandbox enforcement, and plan-gated delegation for AI agents.</p></div>
+          </li>
+          <li class="focus__item reveal">
+            <span class="focus__icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M10 40a14 14 0 0 1 8-26 18 18 0 0 1 34 6 10 10 0 0 1-2 20"/><path d="M32 30v22M24 44l8 8 8-8"/></svg></span>
+            <div><h4>Offline-first systems</h4><p>Outboxes that sync when the connection returns, so a sale or a call is never lost.</p></div>
+          </li>
         </ul>
       </div>
     </div>
   </section>
 
+  <!-- ───────────────────────── SKILLS ───────────────────────── -->
+  <section id="skills" class="section skills" aria-labelledby="skills-title">
+    <header class="section-head reveal">
+      <p class="section-head__num">03 — Skills</p>
+      <h2 id="skills-title">Toolbox</h2>
+      <p>Every skill below comes from a project on this page. Pick one to see the projects that use it.</p>
+    </header>
+    <div class="skills__grid">
+      <div class="skill reveal" data-tilt>
+        <div class="skill__icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M22 18l-12 14 12 14M42 18l12 14-12 14M36 12l-8 40"/></svg></div>
+        <h3 class="skill__title">Programming languages</h3>
+        <ul class="chips"><li><button type="button" class="chip" data-projects="01 07 17" data-label="C#" title="Used in: RIS, SecureExam, Daily Statistics Reporter">C#<span class="chip__n" aria-label="3 projects">3</span></button></li><li><button type="button" class="chip" data-projects="02 04 09 10 11 13 14 15 16 17 18" data-label="Python" title="Used in: Macmiil App, cmd0, CareAI, RaadiHotels, Private Journal, Retail Shop Management System, Grocery &amp; Supermarket Management System, Gym Membership Manager, Physiotherapy Clinic Website &amp; Patient Lessons, Daily Statistics Reporter, Shire Dental">Python<span class="chip__n" aria-label="11 projects">11</span></button></li><li><button type="button" class="chip" data-projects="02 05 08 09" data-label="TypeScript" title="Used in: Macmiil App, Cmd0clip, GabPay, CareAI">TypeScript<span class="chip__n" aria-label="4 projects">4</span></button></li><li><button type="button" class="chip" data-projects="12" data-label="JavaScript" title="Used in: Hargeisa Mart">JavaScript<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="01 17" data-label="SQL" title="Used in: RIS, Daily Statistics Reporter">SQL<span class="chip__n" aria-label="2 projects">2</span></button></li><li><button type="button" class="chip" data-projects="12 16 18" data-label="HTML &amp; CSS" title="Used in: Hargeisa Mart, Physiotherapy Clinic Website &amp; Patient Lessons, Shire Dental">HTML &amp; CSS<span class="chip__n" aria-label="3 projects">3</span></button></li></ul>
+      </div>
+      <div class="skill reveal" data-tilt>
+        <div class="skill__icon" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="8" y="10" width="48" height="44" rx="5"/><path d="M8 22h48M24 22v32"/></svg></div>
+        <h3 class="skill__title">Frontend, desktop &amp; mobile</h3>
+        <ul class="chips"><li><button type="button" class="chip" data-projects="02 09" data-label="React" title="Used in: Macmiil App, CareAI">React<span class="chip__n" aria-label="2 projects">2</span></button></li><li><button type="button" class="chip" data-projects="06 08" data-label="Next.js" title="Used in: Badbaado, GabPay">Next.js<span class="chip__n" aria-label="2 projects">2</span></button></li><li><button type="button" class="chip" data-projects="06" data-label="React Native" title="Used in: Badbaado">React Native<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="09 11" data-label="Tailwind CSS" title="Used in: CareAI, Private Journal">Tailwind CSS<span class="chip__n" aria-label="2 projects">2</span></button></li><li><button type="button" class="chip" data-projects="10" data-label="HTMX" title="Used in: RaadiHotels">HTMX<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="13" data-label="Chart.js" title="Used in: Retail Shop Management System">Chart.js<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="07" data-label="WPF" title="Used in: SecureExam">WPF<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="02" data-label="Tauri" title="Used in: Macmiil App">Tauri<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="07" data-label="Monaco editor" title="Used in: SecureExam">Monaco editor<span class="chip__n" aria-label="1 project">1</span></button></li></ul>
+      </div>
+      <div class="skill reveal" data-tilt>
+        <div class="skill__icon" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="10" y="10" width="44" height="18" rx="4"/><rect x="10" y="36" width="44" height="18" rx="4"/><path d="M18 19h4M18 45h4"/></svg></div>
+        <h3 class="skill__title">Backend development</h3>
+        <ul class="chips"><li><button type="button" class="chip" data-projects="01 03 07" data-label=".NET 8 · ASP.NET Core" title="Used in: RIS, Emergency Call Safety Net, SecureExam">.NET 8 · ASP.NET Core<span class="chip__n" aria-label="3 projects">3</span></button></li><li><button type="button" class="chip" data-projects="06 08 10 11 13 14 15 16 18" data-label="Django" title="Used in: Badbaado, GabPay, RaadiHotels, Private Journal, Retail Shop Management System, Grocery &amp; Supermarket Management System, Gym Membership Manager, Physiotherapy Clinic Website &amp; Patient Lessons, Shire Dental">Django<span class="chip__n" aria-label="9 projects">9</span></button></li><li><button type="button" class="chip" data-projects="06" data-label="Django REST Framework" title="Used in: Badbaado">Django REST Framework<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="02 09" data-label="FastAPI" title="Used in: Macmiil App, CareAI">FastAPI<span class="chip__n" aria-label="2 projects">2</span></button></li><li><button type="button" class="chip" data-projects="05" data-label="Node.js" title="Used in: Cmd0clip">Node.js<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="02 06" data-label="Celery" title="Used in: Macmiil App, Badbaado">Celery<span class="chip__n" aria-label="2 projects">2</span></button></li><li><button type="button" class="chip" data-projects="06" data-label="Django Channels" title="Used in: Badbaado">Django Channels<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="09" data-label="SQLAlchemy" title="Used in: CareAI">SQLAlchemy<span class="chip__n" aria-label="1 project">1</span></button></li></ul>
+      </div>
+      <div class="skill reveal" data-tilt>
+        <div class="skill__icon" aria-hidden="true"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="14" rx="20" ry="7"/><path d="M12 14v36c0 4 9 7 20 7s20-3 20-7V14M12 32c0 4 9 7 20 7s20-3 20-7"/></svg></div>
+        <h3 class="skill__title">Databases</h3>
+        <ul class="chips"><li><button type="button" class="chip" data-projects="02 05 07 09 10 13 17" data-label="PostgreSQL" title="Used in: Macmiil App, Cmd0clip, SecureExam, CareAI, RaadiHotels, Retail Shop Management System, Daily Statistics Reporter">PostgreSQL<span class="chip__n" aria-label="7 projects">7</span></button></li><li><button type="button" class="chip" data-projects="06" data-label="PostGIS" title="Used in: Badbaado">PostGIS<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="01" data-label="SQL Server" title="Used in: RIS">SQL Server<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="11 13 14 15" data-label="SQLite" title="Used in: Private Journal, Retail Shop Management System, Grocery &amp; Supermarket Management System, Gym Membership Manager">SQLite<span class="chip__n" aria-label="4 projects">4</span></button></li><li><button type="button" class="chip" data-projects="02" data-label="Redis" title="Used in: Macmiil App">Redis<span class="chip__n" aria-label="1 project">1</span></button></li></ul>
+      </div>
+      <div class="skill reveal" data-tilt>
+        <div class="skill__icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M18 46h30a10 10 0 0 0 0-20 14 14 0 0 0-27-3A11 11 0 0 0 18 46z"/></svg></div>
+        <h3 class="skill__title">Cloud infrastructure &amp; DevOps</h3>
+        <ul class="chips"><li><button type="button" class="chip" data-projects="06 07 10" data-label="Docker" title="Used in: Badbaado, SecureExam, RaadiHotels">Docker<span class="chip__n" aria-label="3 projects">3</span></button></li><li><button type="button" class="chip" data-projects="10" data-label="nginx" title="Used in: RaadiHotels">nginx<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="05" data-label="GitHub Actions" title="Used in: Cmd0clip">GitHub Actions<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="12" data-label="GitHub Pages" title="Used in: Hargeisa Mart">GitHub Pages<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="17" data-label="Self-updating releases" title="Used in: Daily Statistics Reporter">Self-updating releases<span class="chip__n" aria-label="1 project">1</span></button></li></ul>
+      </div>
+      <div class="skill reveal" data-tilt>
+        <div class="skill__icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 6l5 17 17 5-17 5-5 17-5-17-17-5 17-5z"/><path d="M50 44l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></div>
+        <h3 class="skill__title">AI &amp; automation</h3>
+        <ul class="chips"><li><button type="button" class="chip" data-projects="04" data-label="LLM orchestration" title="Used in: cmd0">LLM orchestration<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="05" data-label="Multi-agent orchestration" title="Used in: Cmd0clip">Multi-agent orchestration<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="01" data-label="OpenAI Vision" title="Used in: RIS">OpenAI Vision<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="09" data-label="Gemini · Groq" title="Used in: CareAI">Gemini · Groq<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="05" data-label="Claude · Codex" title="Used in: Cmd0clip">Claude · Codex<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="09" data-label="Multilingual AI chat" title="Used in: CareAI">Multilingual AI chat<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="17" data-label="Report automation (pandas, openpyxl)" title="Used in: Daily Statistics Reporter">Report automation (pandas, openpyxl)<span class="chip__n" aria-label="1 project">1</span></button></li></ul>
+      </div>
+      <div class="skill reveal" data-tilt>
+        <div class="skill__icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 6l22 8v16c0 14-10 24-22 28C20 54 10 44 10 30V14z"/><path d="M24 32l6 6 12-12"/></svg></div>
+        <h3 class="skill__title">Security &amp; networking</h3>
+        <ul class="chips"><li><button type="button" class="chip" data-projects="04" data-label="Sandbox &amp; human-review enforcement" title="Used in: cmd0">Sandbox &amp; human-review enforcement<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="02 13" data-label="Role-based access control" title="Used in: Macmiil App, Retail Shop Management System">Role-based access control<span class="chip__n" aria-label="2 projects">2</span></button></li><li><button type="button" class="chip" data-projects="06 13" data-label="Audit trails" title="Used in: Badbaado, Retail Shop Management System">Audit trails<span class="chip__n" aria-label="2 projects">2</span></button></li><li><button type="button" class="chip" data-projects="08" data-label="Hashed one-use tokens" title="Used in: GabPay">Hashed one-use tokens<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="06" data-label="SMS one-time codes" title="Used in: Badbaado">SMS one-time codes<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="07" data-label="Container isolation" title="Used in: SecureExam">Container isolation<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="06" data-label="WebSockets" title="Used in: Badbaado">WebSockets<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="07" data-label="LAN monitoring" title="Used in: SecureExam">LAN monitoring<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="03" data-label="USSD gateway" title="Used in: Emergency Call Safety Net">USSD gateway<span class="chip__n" aria-label="1 project">1</span></button></li></ul>
+      </div>
+      <div class="skill reveal" data-tilt>
+        <div class="skill__icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 6L6 20l26 14 26-14z"/><path d="M6 32l26 14 26-14M6 44l26 14 26-14"/></svg></div>
+        <h3 class="skill__title">Software architecture &amp; engineering</h3>
+        <ul class="chips"><li><button type="button" class="chip" data-projects="02" data-label="Multi-tenant SaaS" title="Used in: Macmiil App">Multi-tenant SaaS<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="02 03 06" data-label="Offline-first &amp; sync" title="Used in: Macmiil App, Emergency Call Safety Net, Badbaado">Offline-first &amp; sync<span class="chip__n" aria-label="3 projects">3</span></button></li><li><button type="button" class="chip" data-projects="02 10" data-label="Idempotent, atomic transactions" title="Used in: Macmiil App, RaadiHotels">Idempotent, atomic transactions<span class="chip__n" aria-label="2 projects">2</span></button></li><li><button type="button" class="chip" data-projects="02" data-label="Double-entry accounting" title="Used in: Macmiil App">Double-entry accounting<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="06" data-label="Geospatial alerts" title="Used in: Badbaado">Geospatial alerts<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="01" data-label="PACS / DICOM integration" title="Used in: RIS">PACS / DICOM integration<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="03" data-label="PWA · Service Workers" title="Used in: Emergency Call Safety Net">PWA · Service Workers<span class="chip__n" aria-label="1 project">1</span></button></li><li><button type="button" class="chip" data-projects="04" data-label="Test isolation &amp; pytest" title="Used in: cmd0">Test isolation &amp; pytest<span class="chip__n" aria-label="1 project">1</span></button></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── JOURNEY ───────────────────────── -->
+  <section id="journey" class="section journey" aria-labelledby="journey-title">
+    <header class="section-head reveal">
+      <p class="section-head__num">04 — Journey</p>
+      <h2 id="journey-title">Experience &amp; milestones</h2>
+    </header>
+    <ol class="timeline">
+      <li class="timeline__line" aria-hidden="true"><span></span></li>
+      <li class="milestone milestone--major reveal">
+        <span class="milestone__node" aria-hidden="true"></span>
+        <div class="milestone__card glass">
+          <p class="milestone__tag">Career</p>
+          <h3>Four years of production software</h3>
+          <p>Shipping systems where correctness matters, across healthcare, commerce, and autonomous agents.</p>
+        </div>
+      </li>
+      <li class="milestone reveal">
+        <span class="milestone__node" aria-hidden="true"></span>
+        <div class="milestone__card glass">
+          <p class="milestone__tag">Healthcare · RIS</p>
+          <h3>A radiology department linked to its image archive</h3>
+          <p>Built the radiologist Interpretation Desktop with AI-assisted report drafting, and PACS&nbsp;↔&nbsp;RIS study back-linking.</p>
+        </div>
+      </li>
+      <li class="milestone reveal">
+        <span class="milestone__node" aria-hidden="true"></span>
+        <div class="milestone__card glass">
+          <p class="milestone__tag">Healthcare · Emergency Call Safety Net</p>
+          <h3>An emergency call that can never be lost</h3>
+          <p>Designed offline-first capture with a USSD fallback, and delivered the rollout plans for an 11-week build.</p>
+        </div>
+      </li>
+      <li class="milestone milestone--major reveal">
+        <span class="milestone__node" aria-hidden="true"></span>
+        <div class="milestone__card glass">
+          <p class="milestone__tag">Commerce · Macmiil App</p>
+          <h3>A multi-tenant platform that runs shops end to end</h3>
+          <p>Supermarket till, offline Tauri desktop till, purchasing, stock control, double-entry accounting, and owner reporting across branches.</p>
+        </div>
+      </li>
+      <li class="milestone reveal">
+        <span class="milestone__node" aria-hidden="true"></span>
+        <div class="milestone__card glass">
+          <p class="milestone__tag">AI agents · cmd0</p>
+          <h3>Reliability across a 750+ test suite</h3>
+          <p>Fixed planner and healer bugs that let tests pass without a real implementation, and hardened sandbox enforcement.</p>
+        </div>
+      </li>
+      <li class="milestone milestone--major reveal">
+        <span class="milestone__node" aria-hidden="true"></span>
+        <div class="milestone__card glass">
+          <p class="milestone__tag">AI agents · Cmd0clip</p>
+          <h3>A repair mission finished in 33 minutes, unattended</h3>
+          <p>After a deadlock fix, a forced-repair mission completed with no human help.</p>
+        </div>
+      </li>
+      <li class="milestone reveal">
+        <span class="milestone__node" aria-hidden="true"></span>
+        <div class="milestone__card glass">
+          <p class="milestone__tag">Public safety · Badbaado</p>
+          <h3>Proximity alerts for citizens nearby</h3>
+          <p>A PostGIS radius search that sends push and SMS alerts in parallel, with a live incident map for authorities.</p>
+        </div>
+      </li>
+      <li class="milestone milestone--major reveal">
+        <span class="milestone__node" aria-hidden="true"></span>
+        <div class="milestone__card glass">
+          <p class="milestone__tag">Today</p>
+          <h3>18 projects built, 1,300+ automated tests kept green</h3>
+          <p>Open to engineering roles and consulting on healthcare software, platform work, and agent reliability.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
   <!-- ───────────────────────── CONTACT ───────────────────────── -->
-  <section id="contact" class="contact">
-    <div class="reveal">
-      <h2>Let's talk</h2>
+  <section id="contact" class="section contact" aria-labelledby="contact-title">
+    <div class="contact__stage" aria-hidden="true">
+      <div class="orb-fallback orb-fallback--small">
+        <span class="orb-fallback__core"></span>
+        <span class="orb-fallback__ring orb-fallback__ring--1"></span>
+        <span class="orb-fallback__ring orb-fallback__ring--2"></span>
+      </div>
+      <canvas class="scene-canvas" id="contact-canvas"></canvas>
+    </div>
+    <div class="contact__panel glass reveal">
+      <p class="section-head__num">05 — Contact</p>
+      <h2 id="contact-title">Let's talk</h2>
       <p class="contact__lede">
         Open to engineering roles and consulting on healthcare software,
         platform work, and agent reliability.
       </p>
-      <div class="contact__links">
-        <!-- EDIT THESE → your real links -->
-        <a class="btn btn--primary" href="mailto:dahirbahdon@gmail.com">dahirbahdon@gmail.com</a>
-        <a class="btn btn--ghost" href="https://github.com/mrdahir" rel="me noopener" target="_blank">GitHub</a>
-        <a class="btn btn--ghost" href="https://so.linkedin.com/in/abdishakur-maxamed-b44b0a431" rel="me noopener" target="_blank">LinkedIn</a>
+      <div class="contact__email">
+        <a class="btn btn--primary btn--lg" href="mailto:dahirbahdon@gmail.com">dahirbahdon@gmail.com</a>
+        <button type="button" class="btn btn--glass copy-email" data-email="dahirbahdon@gmail.com">
+          <span class="copy-email__label">Copy email</span>
+        </button>
       </div>
+      <ul class="contact__links">
+        <li><a class="contact-link" href="https://github.com/mrdahir" rel="me noopener" target="_blank">
+          <span class="contact-link__k">GitHub</span><span class="contact-link__v">github.com/mrdahir</span><span aria-hidden="true">↗</span></a></li>
+        <li><a class="contact-link" href="https://www.linkedin.com/in/abdishakur-maxamed-b44b0a431" rel="me noopener" target="_blank">
+          <span class="contact-link__k">LinkedIn</span><span class="contact-link__v">abdishakur-maxamed</span><span aria-hidden="true">↗</span></a></li>
+        <li><a class="contact-link" href="mailto:dahirbahdon@gmail.com">
+          <span class="contact-link__k">Email</span><span class="contact-link__v">dahirbahdon@gmail.com</span><span aria-hidden="true">↗</span></a></li>
+      </ul>
     </div>
   </section>
 
@@ -577,8 +632,10 @@
 
 <footer class="site-footer">
   <p>© <span id="year">2026</span> Bahdon Dahir. Built by hand · hosted on GitHub Pages.</p>
+  <a href="#top">Back to top ↑</a>
 </footer>
 
 <script src="assets/main.js" defer></script>
+<script type="module" src="assets/scene.js"></script>
 </body>
 </html>

@@ -4,26 +4,30 @@ A single-page portfolio site. Static HTML/CSS/JS, no build step, deploys free on
 
 ```
 portfolio/
-├── index.html          # the page
+├── index.html              # the page (all text content lives here)
 ├── assets/
-│   ├── style.css       # all styling (dark-first, light theme, responsive)
-│   └── main.js         # theme toggle, scroll reveal, header state
-├── .nojekyll           # tell GitHub Pages to serve files as-is
+│   ├── style.css           # dark cinematic theme, glass surfaces, CSS 3D, responsive
+│   ├── main.js             # nav, scroll reveal, tilt, skill filter, copy email
+│   ├── scene.js            # Three.js hero + contact scenes (lazy-loaded)
+│   ├── img/portrait.*      # portrait (EXIF removed)
+│   └── vendor/three.module.min.js   # Three.js r170 (MIT), served locally
+├── .nojekyll               # tell GitHub Pages to serve files as-is
 └── README.md
 ```
 
-## Edit before publishing
+No build step. The 3D scenes load only after the page is ready, pause when
+off screen, and fall back to a CSS orb when WebGL is unavailable, data saver
+is on, or the visitor prefers reduced motion (a single still frame is drawn).
 
-All personal content lives in `index.html`. Search for these and replace:
+## Editing content
 
 | What | Where |
 |------|-------|
-| Name / wordmark (`Bahdon Dahir`, `BD`) | `<title>`, `.wordmark`, hero, footer |
-| Email | `#contact` → `mailto:` link |
-| GitHub URL | `#contact` → currently `https://github.com/mrdahir` |
-| LinkedIn URL | `#contact` → currently `#` (placeholder) |
-| Project descriptions | `<section id="work">` |
-| Stats row (`4`, `2`, `1k+`) | hero `.stat-row` |
+| Name, headline, intro | hero in `index.html` |
+| Projects | `<section id="work">` (featured `.feature` and `.card` entries) |
+| Skills | `<section id="skills">`; each chip's `data-projects` lists the project numbers it filters |
+| Milestones | `<section id="journey">` |
+| Email, GitHub, LinkedIn | `<section id="contact">`, hero links and the JSON-LD block in `<head>` |
 
 ## Run locally
 
