@@ -341,3 +341,133 @@ section {
   .about__grid { grid-template-columns: 1fr; gap: 36px; }
   .stat-row { gap: 28px; }
 }
+
+/* ============================================================
+   Refresh — portrait hero, softer cards, finer typography
+   ============================================================ */
+.hero { padding-top: 96px; }
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr);
+  gap: 64px;
+  align-items: center;
+}
+.hero__title { font-size: clamp(2.2rem, 5.2vw, 3.7rem); line-height: 1.06; }
+
+/* portrait: arched frame with an offset brass outline */
+.portrait { margin: 0; justify-self: end; width: min(100%, 360px); }
+.portrait__frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 999px 999px 28px 28px;
+  isolation: isolate;
+}
+.portrait__frame::before {
+  content: "";
+  position: absolute; inset: 0;
+  transform: translate(14px, 14px);
+  border: 1px solid var(--accent);
+  border-radius: inherit;
+  opacity: .55;
+  z-index: -1;
+}
+.portrait__frame::after {
+  content: "";
+  position: absolute; inset: -40px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 22%, transparent), transparent);
+  z-index: -2;
+  pointer-events: none;
+}
+.portrait picture, .portrait img {
+  display: block; width: 100%; height: 100%;
+  border-radius: inherit;
+}
+.portrait img {
+  object-fit: cover;
+  object-position: 52% 42%;
+  border-radius: 999px 999px 28px 28px;
+  box-shadow: 0 30px 60px -30px rgba(0,0,0,.6);
+  filter: saturate(.92) contrast(1.03);
+}
+.portrait__caption {
+  margin-top: 30px;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.portrait__name { font-family: var(--font-display); font-size: 1.15rem; }
+.portrait__role { font-size: .85rem; color: var(--text-faint); }
+
+/* stats with hairline dividers */
+.stat-row { gap: 0; }
+.stat-row > div { padding-right: 44px; margin-right: 44px; border-right: 1px solid var(--line); }
+.stat-row > div:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+
+/* section heads: short brass rule */
+.section-head h2::before {
+  content: "";
+  display: block;
+  width: 36px; height: 1px;
+  background: var(--accent);
+  margin-bottom: 20px;
+}
+
+/* nav underline */
+.nav a { position: relative; }
+.nav a::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: -4px;
+  height: 1px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .3s var(--ease);
+}
+.nav a:hover::after { transform: scaleX(1); }
+
+/* projects as quiet cards */
+.project {
+  grid-template-columns: 84px minmax(0, 1fr);
+  padding: 40px 40px 40px 28px;
+  margin-bottom: 20px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--bg-raised) 70%, transparent);
+  transition: border-color .3s var(--ease), transform .3s var(--ease), background .3s var(--ease);
+}
+.project:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: var(--bg-raised);
+}
+.project__index {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  line-height: 1;
+  color: color-mix(in srgb, var(--accent) 70%, transparent);
+  padding-top: 0;
+}
+.project__name { font-size: clamp(1.3rem, 2.4vw, 1.6rem); }
+.tags li { border-radius: 999px; padding: 5px 12px; background: var(--bg-sunken); border-color: var(--line); }
+
+/* about + contact */
+.skills li { display: flex; align-items: center; gap: 10px; }
+.skills li::before {
+  content: ""; width: 5px; height: 5px; flex: none;
+  border: 1px solid var(--accent); transform: rotate(45deg);
+}
+.contact > div {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 64px 28px;
+  background: radial-gradient(90% 120% at 50% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%), var(--bg-raised);
+}
+
+@media (max-width: 900px) {
+  .hero__grid { grid-template-columns: 1fr; gap: 48px; }
+  .portrait { order: -1; justify-self: start; width: min(64%, 260px); }
+}
+@media (max-width: 760px) {
+  .project { grid-template-columns: 1fr; padding: 28px 22px; gap: 14px; }
+  .project__index { font-size: 1.6rem; }
+  .stat-row { gap: 28px; }
+  .stat-row > div { border-right: 0; margin-right: 0; padding-right: 0; }
+  .contact > div { padding: 44px 20px; }
+}
