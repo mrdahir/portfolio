@@ -57,8 +57,8 @@
 
     <dl class="stat-row reveal">
       <div><dt>4</dt><dd>production projects</dd></div>
-      <div><dt>2</dt><dd>hospital systems shipped</dd></div>
-      <div><dt>1k+</dt><dd>automated tests kept green</dd></div>
+      <div><dt>18</dt><dd>projects built</dd></div>
+      <div><dt>1,300+</dt><dd>automated tests kept green</dd></div>
     </dl>
   </section>
 
@@ -66,7 +66,7 @@
   <section id="work" class="work">
     <div class="section-head reveal">
       <h2>Selected work</h2>
-      <p>Every project below is real software in daily use or active development.
+      <p>Production platforms first, then pilots, prototypes, and earlier client work.
         Descriptions are deliberately high-level — internals stay with the client.</p>
     </div>
 
@@ -95,25 +95,29 @@
       </div>
     </article>
 
-    <!-- LoyalApp -->
+    <!-- Macmiil App -->
     <article class="project reveal">
       <div class="project__index">02</div>
       <div class="project__body">
-        <h3 class="project__name">LoyalApp — Multi-tenant Business &amp; Loyalty Platform</h3>
+        <h3 class="project__name">Macmiil App — Retail, Supermarket &amp; Loyalty Platform</h3>
         <p class="project__role">Full-stack engineer · Python / TypeScript · multi-tenant SaaS</p>
         <p class="project__desc">
-          A multi-tenant platform powering retail, pharmacy, and hospital tenants on
-          shared commerce, loyalty, and mobile-money rails. It includes lot-tracked
-          pharmacy dispensing, branded receipts, a customer loyalty programme with QR
-          redemption, multi-currency commerce, and role-based staff permissions.
+          A multi-tenant commerce platform that runs shops end to end. It brings
+          together a supermarket point of sale and back office, a retail and wholesale
+          app, a stock-only inventory app for central stores and branches, and an owner
+          app that shows every branch's sales live. Each business switches on only the
+          modules it needs, and an optional loyalty wallet lets shoppers earn and
+          redeem points with a QR code at the till.
         </p>
         <ul class="project__points">
-          <li>Shipped lot-tracked pharmacy dispensing with inventory adjustment and cross-brand receipt parity</li>
-          <li>Integrated mobile-money (Zaad, E-Dahab) payments and loyalty-QR receipts</li>
-          <li>Built the hospital admin display and granular staff-permission controls</li>
+          <li>Built the supermarket till: barcode scanning with several barcodes per item, items sold by weight, cashier discounts, customer credit, returns, and daily cash closing across cash and Zaad</li>
+          <li>Built an offline mode and a Tauri desktop till: sales rung up without internet wait on the computer and sync once the connection is back, each saved exactly once, and receipts print straight to the shop's receipt printer</li>
+          <li>Built purchasing and stock control: purchase orders, receiving from suppliers, supplier and customer returns, stock counts, batch and expiry tracking, and transfers between branches</li>
+          <li>Built double-entry accounting for supermarkets: chart of accounts, journals, cash and credit invoices, quotations, financial statements, and currency revaluation</li>
+          <li>Added owner reporting across branches, granular staff permissions, HR and payroll, and a super-admin console for plans and modules</li>
         </ul>
         <ul class="tags">
-          <li>Python</li><li>TypeScript</li><li>React</li><li>PostgreSQL</li><li>Multi-tenant SaaS</li>
+          <li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Redis / Celery</li><li>React</li><li>TypeScript</li><li>Tauri</li><li>Multi-tenant SaaS</li>
         </ul>
       </div>
     </article>
@@ -158,10 +162,342 @@
         <ul class="project__points">
           <li>Fixed planner and healer bugs that let test suites pass without a real implementation</li>
           <li>Hardened sandbox enforcement so high-risk missions cannot bypass human-in-the-loop review</li>
-          <li>Drove circular-import and test-isolation cleanups across a 550+ test suite</li>
+          <li>Drove circular-import and test-isolation cleanups across a 750+ test suite</li>
+          <li>Worked on plan-gated delegation between agent roles</li>
         </ul>
         <ul class="tags">
           <li>Python</li><li>LLM orchestration</li><li>pytest</li><li>Multi-provider (OpenAI · NVIDIA · OpenRouter)</li>
+        </ul>
+      </div>
+    </article>
+    <!-- Cmd0clip -->
+    <article class="project reveal">
+      <div class="project__index">05</div>
+      <div class="project__body">
+        <h3 class="project__name">Cmd0clip — A Governed AI Agent Company on Paperclip</h3>
+        <p class="project__role">Contributor · TypeScript / Node.js · built on the open-source Paperclip agent manager</p>
+        <p class="project__desc">
+          cmd0 run as a company of AI agents — a CEO, specialist leads, engineers, and
+          verifiers — on top of Paperclip, the open-source app for managing AI agents at
+          work. My additions make the agents follow a plan: no agent can hand work to
+          another until the CEO or the human board has approved a plan, and every result
+          has to pass both requirements and technical verification before it counts.
+        </p>
+        <ul class="project__points">
+          <li>Added plan-gated delegation, with plan approval reserved for the CEO agent or the board and a guard against removing blockers to skip ahead</li>
+          <li>Closed loopholes where an agent could wake another agent through a comment, an @mention, or an addressed question without an accepted plan, and logged every refused wake</li>
+          <li>Fixed lost hand-offs between reviewers by retrying a wake while the previous AI process is still exiting</li>
+          <li>Wrote the seven agent role skills, an export and import of the whole agent company without secrets, an unattended mission driver, backup and restore scripts, and CI for the server test suite</li>
+          <li>Kept an honest mission log: after a deadlock fix, a forced-repair mission finished in 33 minutes with no human help</li>
+        </ul>
+        <ul class="tags">
+          <li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li><li>Multi-agent orchestration</li><li>Claude · Codex</li><li>GitHub Actions</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Badbaado -->
+    <article class="project reveal">
+      <div class="project__index">06</div>
+      <div class="project__body">
+        <h3 class="project__name">Badbaado — Emergency Alert Platform for Somaliland</h3>
+        <p class="project__role">Full-stack engineer · Django / Next.js / React Native · geospatial alerts</p>
+        <p class="project__desc">
+          A civic public-safety platform (<em>badbaado</em> is Somali for “rescue”).
+          Citizens report hazards with a photo and GPS location from a mobile app,
+          even when offline; the platform alerts everyone nearby by push notification
+          and SMS, and authorities triage incidents on a live map dashboard.
+          Government notices can be broadcast to the public, and every action is kept
+          in an audit trail.
+        </p>
+        <ul class="project__points">
+          <li>Built a proximity alert pipeline that finds citizens within a radius (PostGIS) and sends push and SMS alerts in parallel</li>
+          <li>Shipped a React Native citizen app with ID-based onboarding, SMS one-time codes, and an offline report queue</li>
+          <li>Built the Next.js authority dashboard with a live incident map, KPI charts, and responder assignment over WebSockets</li>
+        </ul>
+        <ul class="tags">
+          <li>Django</li><li>DRF</li><li>PostGIS</li><li>Celery</li><li>Channels</li><li>Next.js</li><li>React Native</li><li>Docker</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- SecureExam -->
+    <article class="project reveal">
+      <div class="project__index">07</div>
+      <div class="project__body">
+        <h3 class="project__name">SecureExam — Practical Coding Assessment Kiosk</h3>
+        <p class="project__role">Full-stack engineer · C# / WPF · Docker · pilot</p>
+        <p class="project__desc">
+          A locked-down exam environment for hands-on technical assessments.
+          Candidates work in a fullscreen desktop shell with a code editor, their
+          answers are graded automatically against hidden tests, and an examiner
+          follows every candidate from one monitor on the local network.
+        </p>
+        <ul class="project__points">
+          <li>Built the fullscreen WPF candidate shell with an embedded Monaco editor and visible practice tests</li>
+          <li>Graded submissions against hidden tests in isolated Docker containers, with weighted provisional marks</li>
+          <li>Added a LAN examiner monitor with PIN enrollment and interviewer review for multi-PC sessions</li>
+        </ul>
+        <ul class="tags">
+          <li>C#</li><li>.NET</li><li>WPF</li><li>Monaco</li><li>Docker</li><li>PostgreSQL</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- GabPay -->
+    <article class="project reveal">
+      <div class="project__index">08</div>
+      <div class="project__body">
+        <h3 class="project__name">GabPay — Wedding Gift Cards with Mobile-Money Name Check</h3>
+        <p class="project__role">Prototype · Django / Next.js</p>
+        <p class="project__desc">
+          A prototype that helps a wedding organizer hand out gift cards as one-use
+          QR codes. The organizer sets gift categories and budgets per currency and
+          prints the cards as a PDF; a guest scans one and confirms the ZAAD
+          receiver's name before sending a gift. It never moves money itself.
+        </p>
+        <ul class="project__points">
+          <li>Built print-ready A4 QR card batches with per-currency budget reservation and batch release</li>
+          <li>Kept one-use tokens out of server logs and stored only their hashes</li>
+          <li>Tested the name-check step against a mocked provider so no live financial action runs in tests</li>
+        </ul>
+        <ul class="tags">
+          <li>Django</li><li>Next.js</li><li>TypeScript</li><li>QR codes</li><li>Mobile money</li>
+        </ul>
+      </div>
+    </article>
+    <!-- CareAI -->
+    <article class="project reveal">
+      <div class="project__index">09</div>
+      <div class="project__body">
+        <h3 class="project__name">CareAI — Reproductive Health Assistant for Sub-Saharan Africa</h3>
+        <p class="project__role">Full-stack engineer · Python / TypeScript · AI assistant</p>
+        <p class="project__desc">
+          A multilingual health assistant that gives people in Sub-Saharan Africa
+          reliable information on reproductive health and family planning. Users chat
+          with it in English, Kiswahili, Amharic, French, or Somali; it recommends
+          contraceptive options that fit their situation, fact-checks common myths
+          against a structured evidence base, and gives programme teams insight from
+          their monitoring data.
+        </p>
+        <ul class="project__points">
+          <li>Built streaming AI chat with a choice of model providers and a knowledge-base fallback that still answers when no AI service is available</li>
+          <li>Implemented rule-based contraceptive matching using regional data, plus an evidence-backed myth buster</li>
+          <li>Localised both the interface and the AI responses into five languages, including Somali</li>
+        </ul>
+        <ul class="tags">
+          <li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li><li>Tailwind</li><li>Gemini / Groq</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- RaadiHotels -->
+    <article class="project reveal">
+      <div class="project__index">10</div>
+      <div class="project__body">
+        <h3 class="project__name">RaadiHotels — Hotel &amp; Property Booking Marketplace</h3>
+        <p class="project__role">Full-stack engineer · Django · bookings &amp; payments</p>
+        <p class="project__desc">
+          A marketplace where guests search hotels and short-stay properties, check
+          live availability, and book a stay, while property owners manage listings,
+          prices, and incoming bookings. Bookings currently confirm instantly with
+          payment at the property, and the booking engine is built so online payment
+          can be switched on later without changing the flow.
+        </p>
+        <ul class="project__points">
+          <li>Designed an atomic, idempotent booking service that locks availability rows so two guests can never book the same night</li>
+          <li>Built day-by-day pricing with the platform commission recorded permanently on each booking, and a clear booking state machine from request to check-out</li>
+          <li>Added guest–host messaging, reviews, notifications, search, and a self-service account deletion request for data privacy</li>
+        </ul>
+        <ul class="tags">
+          <li>Python</li><li>Django</li><li>HTMX</li><li>PostgreSQL</li><li>Docker</li><li>nginx</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Private Journal -->
+    <article class="project reveal">
+      <div class="project__index">11</div>
+      <div class="project__body">
+        <h3 class="project__name">Private Journal — Members-only Publishing Platform</h3>
+        <p class="project__role">Full-stack engineer · Django · Tailwind</p>
+        <p class="project__desc">
+          A private online journal where an author publishes articles to an approved
+          circle of readers. New members sign up and wait for approval before they can
+          read; the author writes posts with cover images, categories, drafts, and
+          scheduled publishing, and readers can like and comment, with every comment
+          moderated before it appears.
+        </p>
+        <ul class="project__points">
+          <li>Built member approval, draft and publish workflows, categories, likes, and moderated comments</li>
+          <li>Designed a clean, readable editorial front end in Tailwind with light and dark modes and an offline page</li>
+          <li>Prepared the production build and deployment to shared hosting</li>
+        </ul>
+        <ul class="tags">
+          <li>Python</li><li>Django</li><li>Tailwind CSS</li><li>SQLite</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- WhatsApp shopping demo -->
+    <article class="project reveal">
+      <div class="project__index">12</div>
+      <div class="project__body">
+        <h3 class="project__name">Hargeisa Mart — WhatsApp Shopping Demo</h3>
+        <p class="project__role">Front-end developer · HTML / CSS / JavaScript</p>
+        <p class="project__desc">
+          An interactive demo that shows how a shop can sell entirely inside a
+          WhatsApp-style chat. Customers tap through quick-reply options to browse a
+          catalogue of shoes, clothing, phones, and accessories, see product details,
+          build a basket, and place an order, all in a familiar chat interface that
+          runs in the browser.
+        </p>
+        <ul class="project__points">
+          <li>Built a scripted, tap-to-reply chat flow that walks a customer from greeting to checkout</li>
+          <li>Created a product catalogue with descriptions and hand-drawn SVG product icons</li>
+          <li>Published it as a static site so shop owners can try the experience on their own phone</li>
+        </ul>
+        <ul class="tags">
+          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Retail shop management -->
+    <article class="project reveal">
+      <div class="project__index">13</div>
+      <div class="project__body">
+        <h3 class="project__name">Retail Shop Management System</h3>
+        <p class="project__role">Full-stack engineer · Django · multi-currency retail</p>
+        <p class="project__desc">
+          A complete point-of-sale and back-office system for retail shops in
+          Somaliland, used and refined over several versions. Owners see revenue,
+          profit, and stock at a glance; staff sell, restock, and track customer debts;
+          and every transaction can be recorded in US dollars or Somaliland shillings
+          with a configurable exchange rate.
+        </p>
+        <ul class="project__points">
+          <li>Built role-based access where owners see profit and purchase prices while staff get only the permissions they need, such as selling or restocking</li>
+          <li>Implemented sales with product search, customer records, partial payments, and outstanding-debt tracking</li>
+          <li>Delivered a live dashboard with daily revenue, weekly sales charts, top sellers, low-stock alerts, and an activity audit trail</li>
+        </ul>
+        <ul class="tags">
+          <li>Python</li><li>Django</li><li>Chart.js</li><li>SQLite / PostgreSQL</li><li>Multi-currency</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Grocery and supermarket -->
+    <article class="project reveal">
+      <div class="project__index">14</div>
+      <div class="project__body">
+        <h3 class="project__name">Grocery &amp; Supermarket Management System</h3>
+        <p class="project__role">Full-stack engineer · Django · multi-branch retail</p>
+        <p class="project__desc">
+          A management system for a business that runs both grocery and supermarket
+          branches. Each branch keeps its own inventory and sales, while managers get a
+          combined dashboard across the business, and staff accounts are tied to the
+          branch they work in.
+        </p>
+        <ul class="project__points">
+          <li>Modelled branches, products, inventory, and transactions so each store type can be run separately and reported together</li>
+          <li>Built the management dashboard and staff user profiles</li>
+          <li>Wrote data migration and sample-data tools to move existing records into the new system</li>
+        </ul>
+        <ul class="tags">
+          <li>Python</li><li>Django</li><li>SQLite</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Gym membership -->
+    <article class="project reveal">
+      <div class="project__index">15</div>
+      <div class="project__body">
+        <h3 class="project__name">Gym Membership Manager</h3>
+        <p class="project__role">Full-stack engineer · Django</p>
+        <p class="project__desc">
+          A system for a gym to register members, record what they paid and in which
+          currency, and keep track of when each membership runs out. Staff accounts can
+          be created by the owner, and the system checks membership expiry
+          automatically so renewals are never missed.
+        </p>
+        <ul class="project__points">
+          <li>Built member registration with membership duration, emergency contact, payment method, and amount in multiple currencies</li>
+          <li>Added an automated membership-expiry check that flags members who need to renew</li>
+          <li>Created owner-managed staff accounts</li>
+        </ul>
+        <ul class="tags">
+          <li>Python</li><li>Django</li><li>SQLite</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Physiotherapy clinic -->
+    <article class="project reveal">
+      <div class="project__index">16</div>
+      <div class="project__body">
+        <h3 class="project__name">Physiotherapy Clinic Website &amp; Patient Lessons</h3>
+        <p class="project__role">Full-stack engineer · Django</p>
+        <p class="project__desc">
+          A website for a physiotherapy clinic that presents its treatments and patient
+          testimonials and adds a learning area where signed-in patients follow
+          exercise and recovery lessons between visits. Clinic staff manage the content
+          themselves through an admin panel.
+        </p>
+        <ul class="project__points">
+          <li>Built treatment and testimonial pages managed by clinic staff</li>
+          <li>Added a signed-in learning area with structured patient lessons</li>
+          <li>Added staff sign-in so the clinic updates treatments and testimonials without a developer</li>
+        </ul>
+        <ul class="tags">
+          <li>Python</li><li>Django</li><li>HTML / CSS</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Daily statistics reporter -->
+    <article class="project reveal">
+      <div class="project__index">17</div>
+      <div class="project__body">
+        <h3 class="project__name">Daily Statistics Reporter</h3>
+        <p class="project__role">Software developer · C# / Python · reporting automation</p>
+        <p class="project__desc">
+          An automation tool that produces a daily statistics report without anyone
+          compiling it by hand. Every day it pulls the figures from a PostgreSQL
+          database, builds a formatted report, and emails it to the people who need it.
+          It started as a C# console application and was later rebuilt in Python.
+        </p>
+        <ul class="project__points">
+          <li>Called PostgreSQL functions to collect the day's figures and exported them to CSV and Excel</li>
+          <li>Generated formatted Excel reports and emailed them automatically with attachments</li>
+          <li>Added self-updating releases so every installed copy picks up the newest version</li>
+        </ul>
+        <ul class="tags">
+          <li>C#</li><li>Python</li><li>PostgreSQL</li><li>pandas</li><li>openpyxl</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Shire Dental -->
+    <article class="project reveal">
+      <div class="project__index">18</div>
+      <div class="project__body">
+        <h3 class="project__name">Shire Dental — Dental Clinic Management Website</h3>
+        <p class="project__role">Full-stack developer · Django</p>
+        <p class="project__desc">
+          A website and management system for a dental clinic. Patients read about the
+          clinic's doctors and prices and book appointments online, while the clinic
+          keeps records of its doctors, patients, and appointments in one place and
+          publishes news on its blog.
+        </p>
+        <ul class="project__points">
+          <li>Built doctor, patient, and appointment records with online booking</li>
+          <li>Added public pages for doctors, pricing, and a clinic blog</li>
+          <li>Prepared it for cloud deployment</li>
+        </ul>
+        <ul class="tags">
+          <li>Python</li><li>Django</li><li>HTML / CSS</li>
         </ul>
       </div>
     </article>
@@ -180,7 +516,7 @@
         </p>
         <p>
           Recently that has looked like connecting a radiology department to its
-          image archive, giving a pharmacy accurate stock and receipts, making
+          image archive, giving a supermarket accurate stock, receipts, and books, making
           sure an emergency call survives a dead network, and stopping an
           autonomous agent from marking broken work as done.
         </p>
@@ -188,10 +524,12 @@
       <div class="about__side reveal">
         <h3>Toolbox</h3>
         <ul class="skills">
-          <li>C# · .NET 8 · ASP.NET Core</li>
-          <li>Python · pytest</li>
-          <li>TypeScript · React</li>
-          <li>PostgreSQL · SQL Server</li>
+          <li>C# · .NET 8 · ASP.NET Core · WPF</li>
+          <li>Python · Django · pytest</li>
+          <li>TypeScript · React · Next.js</li>
+          <li>Tauri desktop apps</li>
+          <li>PostgreSQL · PostGIS · SQL Server</li>
+          <li>Docker</li>
           <li>PACS / DICOM / Orthanc</li>
           <li>PWA · Service Workers · offline-first</li>
           <li>LLM orchestration &amp; evaluation</li>
